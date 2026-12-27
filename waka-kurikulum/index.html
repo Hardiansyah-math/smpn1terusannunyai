@@ -258,6 +258,53 @@ details.rkt .rkt-body{padding:0 16px 18px 62px}
 .arsip-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}
 .arsip-list li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;color:var(--dim)}
 .arsip-list svg{flex-shrink:0;margin-top:2px;color:var(--accent)}
+/* Rapat Awal Semester */
+[id^="rapat-"]{scroll-margin-top:92px}
+.goalgrid{display:grid;gap:12px}
+@media(min-width:1024px){.goalgrid{grid-template-columns:repeat(4,1fr);gap:16px}}
+.goal{padding:18px}
+.goal .ic{width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.goal h3{margin:14px 0 0;font-size:16px;font-weight:800;line-height:1.35}
+.goal p{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--dim)}
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline:before{content:"";position:absolute;left:19px;top:14px;bottom:14px;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--accent),var(--gold));opacity:.35}
+.tl-item{position:relative;display:flex;gap:14px;padding:0 0 14px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:relative;z-index:1;width:40px;height:40px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface);border:2px solid var(--accent);color:var(--accent);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;box-shadow:var(--shadow)}
+.tl-item.jeda .tl-dot{border-color:var(--gold);color:var(--gold)}
+.tl-card{flex:1;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+.tl-item.jeda .tl-card{background:var(--gold-soft)}
+.tl-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.tl-time{padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl-item.jeda .tl-time{background:var(--surface);color:var(--gold)}
+.tl-card h3{margin:8px 0 0;font-size:16px;font-weight:800;line-height:1.35}
+.tl-points{margin:8px 0 0;padding-left:18px;display:grid;gap:4px;font-size:14px;line-height:1.55;color:var(--dim)}
+.tl-points b{color:var(--text)}
+.tl-hasil{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface-alt);font-size:13px;line-height:1.55;color:var(--dim)}
+.tl-hasil b{color:var(--accent)}
+.dec-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.progress-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.progress-wrap .grow{min-width:180px}
+.progress-num{font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.reset-btn{padding:9px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--dim);font-size:13px;font-weight:700}
+.reset-btn:hover{border-color:var(--red);color:var(--red)}
+.check-group{margin-top:16px}
+.check-group:first-of-type{margin-top:0}
+.check-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:0 0 10px}
+.check-head h3{margin:0;font-size:16px;font-weight:800}
+.check-head span{font-size:13px;font-weight:600;color:var(--dim)}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+@media(min-width:1024px){.check-list{grid-template-columns:1fr 1fr}}
+.check-item label{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);cursor:pointer;font-size:14px;line-height:1.55}
+.check-item label:hover{border-color:var(--accent)}
+.check-item input{width:20px;height:20px;flex-shrink:0;margin:1px 0 0;accent-color:var(--accent);cursor:pointer}
+.check-item input:checked+span{color:var(--dim);text-decoration:line-through;text-decoration-thickness:1px}
+.aftergrid{display:grid;gap:12px}
+@media(min-width:1024px){.aftergrid{grid-template-columns:repeat(4,1fr);gap:16px}}
+.after{padding:16px}
+.after .when{margin:0;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.after h3{margin:6px 0 0;font-size:15px;font-weight:800;line-height:1.4}
+.after p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--dim)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media print{aside,.seg,.search,.filters,.go{display:none!important}main{padding:0}}
 </style>
@@ -417,7 +464,8 @@ var KEGIATAN={
 var TABS=[
  ["dashboard","Dashboard","grid"],["kebutuhan","Peta Kebutuhan","gauge"],
  ["rencana","Rencana Kerja","clip"],["kalender","Kalender","cal"],
- ["rapor","Rapor Pendidikan","chart"],["jadwal","Jadwal","clock"],["tautan","Pusat Tautan","link"]
+ ["rapor","Rapor Pendidikan","chart"],["rapat","Rapat Awal Semester","users"],
+ ["jadwal","Jadwal","clock"],["tautan","Pusat Tautan","link"]
 ];
 var tab="dashboard";
 var needFilter="Semua";
@@ -643,6 +691,200 @@ function viewRapor(){
  return h;
 }
 
+/* ---------- Rapat Awal Semester Genap ---------- */
+/* Paket rapat persiapan: Senin, 4 Januari 2027 pukul 08.00–11.30 WIB.
+   Murid masuk Rabu, 6 Januari 2027; menu Jadwal di web dibuka 7 Januari 2027. */
+var RUNDOWN=[
+ ["08.00–08.10","Pembukaan dan arahan Kepala Sekolah","Kepala Sekolah",
+  ["Doa pembuka, sambutan, dan penegasan arah semester genap.","Rapat ditutup dengan daftar keputusan tertulis: tiap keputusan ada penanggung jawab dan tenggatnya."],
+  "Seluruh guru memahami tujuan rapat dan hasil akhir yang harus dibawa pulang."],
+ ["08.10–08.25","Evaluasi Semester Ganjil","Waka Kurikulum",
+  ["Capaian dan kendala pembelajaran, asesmen, dan administrasi semester ganjil.","Tindak lanjut yang belum selesai dibawa ke rencana semester genap, bukan diulang dari awal."],
+  "Daftar tindak lanjut ganjil disepakati dan masuk rencana kerja genap."],
+ ["08.25–08.45","Rapor Pendidikan dan RKT: arah pembenahan","Waka Kurikulum",
+  ["Kekuatan sekolah: <b>literasi 91,11%</b> dan <b>numerasi 82,22%</b> (Baik).","Pekerjaan rumah: <b>kualitas pembelajaran 60,96</b> (Sedang), <b>pengalaman pelatihan PTK 0</b>, dan <b>pemanfaatan sumber daya 25,27</b> (Kurang).","13 prioritas RKT diterjemahkan menjadi fokus semester genap: pembelajaran interaktif, pelatihan guru, dan belanja yang berpihak pada mutu."],
+  "Fokus pembenahan semester genap disepakati; rincian 13 prioritas ada di menu Rapor Pendidikan."],
+ ["08.45–08.55","Kalender akademik semester genap","Waka Kurikulum",
+  ["Masuk pertama <b>Rabu, 6 Januari 2027</b>; rangkaian TKA Februari–April; puasa ±6 Februari dan libur Idul Fitri ±8–20 Maret.","ASAJ kelas IX ±pertengahan Mei, ASAT kelas VII–VIII 7–8 Juni, rapor ±pertengahan Juni, SPMB dibuka 1 Juni 2027."],
+  "Tanggal penting dipahami bersama; tanggal bertanda ± mengikuti ketetapan resmi berikutnya."],
+ ["08.55–09.15","Jadwal 6 hari final dan pembagian tugas","Waka Kurikulum",
+  ["Jadwal pola 6 hari sudah final: <b>15 kelas, 600 JP per pekan</b>, berlaku mulai 6 Januari 2027.","Senin jam 1 upacara, Jumat jam 1–2 senam dan pembiasaan, Sabtu jam 1–2 Pramuka/Sabtu Berkarya bergantian.","Jadwal dan SK pembagian tugas dibagikan kepada guru pada rapat ini; menu Jadwal di web dibuka untuk umum <b>7 Januari 2027</b>."],
+  "Tiap guru menerima jadwal mengajar dan pembagian tugasnya; keberatan jadwal dicatat untuk ditindaklanjuti Waka Kurikulum."],
+ ["09.15–09.30","Perangkat ajar semester genap","Waka Kurikulum",
+  ["CP/TP/ATP, modul ajar/RPP, bahan ajar, dan LKPD disiapkan per mata pelajaran dan kelas.","Target minimal <b>90% guru lengkap pada 6 Januari 2027</b>; kelengkapan dipantau dan diarsipkan sebagai bukti akreditasi.","KKTP resmi dan rumus nilai akhir dibahas untuk diputuskan (lihat daftar keputusan)."],
+  "Standar kelengkapan perangkat ajar dan batas waktunya jelas bagi semua guru."],
+ ["09.30–09.45","Asesmen, CBT, dan e-Rapor","Waka Kurikulum · Admin",
+  ["Kisi-kisi dan bank soal terhubung TP untuk CBT semua mata pelajaran; asesmen formatif, sumatif, remedial, dan pengayaan direncanakan sejak awal.","Langkah e-Rapor pada domain sekolah diputuskan; alamat layanan dan akun dibagikan admin, tidak diumumkan terbuka."],
+  "Alur asesmen dan pengisian nilai semester genap disepakati, termasuk penanggung jawab CBT dan e-Rapor."],
+ ["09.45–09.55","Jeda","—",
+  ["Istirahat sejenak sebelum sesi pengembangan murid dan guru."],
+  ""],
+ ["09.55–10.10","Program Pengembangan Diri","Waka Kurikulum · Wali Kelas",
+  ["<b>Sabtu Berkarya</b> Sabtu jam 1–2 bergantian dengan Pramuka, mulai Sabtu 9 Januari 2027.","<b>Jurnal Diri Murid</b> mingguan oleh wali kelas dan <b>Bintang Karakter</b> bulanan: Januari Disiplin, Februari Jujur, Maret Peduli, April Tanggung Jawab, Mei Santun, Juni Kerja Sama."],
+  "Program disahkan Kepala Sekolah dan peran wali kelas ditegaskan."],
+ ["10.10–10.20","Layanan digital guru","Waka Kurikulum",
+  ["Satu pintu Administrasi Waka Kurikulum ini, Dokumen Guru, Panduan Mapel Fase D, dan Pusat Tautan.","Jurnal Mengajar Daring dan Refleksi Guru diaktifkan kembali sebelum 6 Januari 2027."],
+  "Guru tahu alamat layanan digital yang dipakai semester ini; tautannya ada di menu Pusat Tautan."],
+ ["10.20–10.35","Supervisi akademik dan komunitas belajar","Kepala Sekolah · Waka Kurikulum",
+  ["Jadwal supervisi akademik seluruh guru disusun pada Januari 2027, lengkap dengan umpan balik dan tindak lanjut.","Komunitas belajar guru: berbagi praktik dan observasi sejawat 1× sebulan; IHT pembelajaran interaktif/pembelajaran mendalam direncanakan.","Tiap guru dan tenaga kependidikan mengikuti minimal satu pelatihan mandiri per semester dan mengunggah buktinya di Ruang GTK — menjawab skor pelatihan PTK yang masih 0."],
+  "Kerangka supervisi, komunitas belajar, dan pelatihan guru semester genap disepakati."],
+ ["10.35–10.50","Kesiapan TKA kelas IX","Tim TKA · Wali Kelas IX",
+  ["Pendaftaran peserta 6 Januari–7 Februari 2027, simulasi 1–4 Februari, gladi 15–18 Februari, utama 29 Maret–1 April, susulan 19–22 April, pengumuman 14 Mei 2027.","Pendampingan dan latihan kelas IX, kesiapan perangkat dan jaringan, serta pembagian tugas panitia."],
+  "Tim TKA, jadwal pendampingan, dan kesiapan teknis ditegaskan sebelum pendaftaran peserta dibuka."],
+ ["10.50–11.05","Iklim keamanan sekolah dan TPPK","Kepala Sekolah · TPPK",
+  ["Penguatan pencegahan kekerasan dan perundungan: peran TPPK, kanal pengaduan yang aman, dan pemetaan titik rawan.","Sikap toleran, inklusif, dan setara; kesiapsiagaan bencana melalui SOP dan rencana evakuasi."],
+  "Peran TPPK dan alur pengaduan dipahami seluruh guru."],
+ ["11.05–11.30","Penegasan keputusan, tanya jawab, dan penutup","Kepala Sekolah · Waka Kurikulum",
+  ["Daftar keputusan dibacakan ulang satu per satu: isi keputusan, penanggung jawab, dan tenggat.","Tanya jawab, penandatanganan daftar hadir, dan penutup. Notulen dibagikan paling lambat Selasa, 5 Januari 2027."],
+  "Rapat berakhir dengan keputusan tertulis yang siap dilaksanakan mulai 6 Januari 2027."]
+];
+var KEPUTUSAN=[
+ ["Pengesahan Program Pengembangan Diri","Diputuskan di rapat","b-blue","Kepala Sekolah","4 Januari 2027","Sabtu Berkarya, Jurnal Diri Murid, dan Bintang Karakter Januari–Juni."],
+ ["Jadwal 6 hari final dan SK pembagian tugas diterima guru","Diputuskan di rapat","b-blue","Kepala Sekolah · Waka Kurikulum","4 Januari 2027, berlaku 6 Januari","Menu Jadwal di web dibuka untuk umum 7 Januari 2027."],
+ ["KKTP resmi sekolah","Diputuskan di rapat","b-blue","Kepala Sekolah · Waka Kurikulum · Guru Mapel","4 Januari 2027","Dokumen KKTP dibagikan pada pekan pertama Januari."],
+ ["Rumus nilai akhir","Menunggu keputusan","b-amber","Kepala Sekolah · Waka Kurikulum","Januari 2027","Usulan yang dibahas: 60% sumatif + 15% tengah semester + 25% ASAT. Belum menjadi keputusan sekolah."],
+ ["Langkah e-Rapor pada domain sekolah","Menunggu keputusan","b-amber","Kepala Sekolah · Waka Kurikulum · Admin","Januari 2027","Termasuk kesiapan akun guru dan wali kelas untuk rapor tengah semester genap."],
+ ["Perangkat ajar lengkap minimal 90% guru","Target Januari","b-gold","Seluruh Guru · dipantau Waka Kurikulum","6 Januari 2027","CP/TP/ATP, modul ajar/RPP, bahan ajar, LKPD, dan instrumen asesmen."],
+ ["Pengaktifan Jurnal Mengajar Daring dan Refleksi Guru","Perlu tindakan","b-red","Waka Kurikulum · Admin","Sebelum 6 Januari 2027","Papan bersama diaktifkan kembali sebelum hari pertama masuk."],
+ ["Jadwal supervisi akademik dan komunitas belajar","Target Januari","b-gold","Kepala Sekolah · Waka Kurikulum","Januari 2027","Supervisi seluruh guru, observasi sejawat 1× sebulan, dan rencana IHT."],
+ ["Tim dan kesiapan TKA kelas IX","Target Januari","b-gold","Tim TKA · Operator · Wali Kelas IX","Mulai 6 Januari 2027","Pendaftaran peserta 6 Januari–7 Februari; simulasi 1–4 Februari 2027."],
+ ["Fokus RKT semester genap dan RKAS berpihak pada mutu","Target Januari","b-gold","Kepala Sekolah · Bendahara · Waka Kurikulum","Januari 2027","Menjawab pemanfaatan sumber daya 25,27 dan belanja BOS daring 0."],
+ ["TPPK, kanal pengaduan, dan pemetaan titik rawan","Target Januari","b-gold","Kepala Sekolah · TPPK","Januari 2027","Bagian dari penguatan iklim keamanan sekolah."],
+ ["Pelatihan mandiri PTK minimal satu per semester","Target semester","b-dim","Seluruh Guru dan Tenaga Kependidikan","Semester genap 2026/2027","Bukti diunggah di Ruang GTK dan dipantau operator."]
+];
+var CEKLIST=[
+ ["H-7","Senin, 28 Desember 2026",[
+  ["h7-1","Susun agenda dan rundown rapat 08.00–11.30, lalu minta persetujuan Kepala Sekolah."],
+  ["h7-2","Siapkan bahan paparan: evaluasi ganjil, Rapor Pendidikan & RKT, kalender akademik."],
+  ["h7-3","Cetak jadwal 6 hari final dan SK pembagian tugas untuk dibagikan ke guru."],
+  ["h7-4","Konfirmasi penanggung jawab tiap sesi: Kepala Sekolah, admin CBT/e-Rapor, Tim TKA, TPPK."],
+  ["h7-5","Siapkan daftar keputusan yang akan diambil beserta usulan penanggung jawab dan tenggat."],
+  ["h7-6","Periksa kesiapan ruangan, proyektor, pengeras suara, dan konsumsi."]
+ ]],
+ ["H-3","Jumat, 1 Januari 2027",[
+  ["h3-1","Kirim undangan rapat dan agenda kepada seluruh guru dan tenaga kependidikan."],
+  ["h3-2","Siapkan bahan digital dan tautannya: web Administrasi Waka Kurikulum, Dokumen Guru, Panduan Mapel."],
+  ["h3-3","Siapkan daftar hadir, templat notulen, dan daftar keputusan kosong."],
+  ["h3-4","Aktifkan kembali Jurnal Mengajar Daring dan Refleksi Guru, lalu uji buka halamannya."],
+  ["h3-5","Siapkan format perangkat ajar, KKTP, dan format Jurnal Diri Murid untuk dibagikan."]
+ ]],
+ ["H-1","Minggu, 3 Januari 2027",[
+  ["h1-1","Kirim pengingat rapat ke grup guru: Senin 4 Januari 2027 pukul 08.00, membawa perangkat ajar yang sudah disiapkan."],
+  ["h1-2","Uji paparan di proyektor ruangan dan siapkan salinan cadangan bahan."],
+  ["h1-3","Tata berkas yang dibagikan: jadwal, SK pembagian tugas, kalender akademik, ringkasan RKT."],
+  ["h1-4","Siapkan dokumentasi: kamera/ponsel untuk foto kegiatan dan arsip bukti."]
+ ]],
+ ["Hari H","Senin, 4 Januari 2027",[
+  ["hh-1","Registrasi dan daftar hadir ditandatangani sebelum pukul 08.00."],
+  ["hh-2","Paparan, jadwal tercetak, dan SK pembagian tugas siap dibagikan."],
+  ["hh-3","Notulis mencatat keputusan, penanggung jawab, dan tenggat pada tiap sesi."],
+  ["hh-4","Foto dokumentasi rapat diambil untuk arsip bukti akreditasi."],
+  ["hh-5","Daftar keputusan dibacakan ulang dan disepakati sebelum penutup pukul 11.30."]
+ ]],
+ ["H+1","Selasa, 5 Januari 2027",[
+  ["hp1-1","Notulen dan daftar keputusan dibagikan kepada seluruh guru."],
+  ["hp1-2","Tindak lanjut tiap keputusan dikirim ke penanggung jawabnya beserta tenggat."],
+  ["hp1-3","Arsipkan undangan, daftar hadir, notulen, paparan, dan foto sebagai bukti akreditasi."],
+  ["hp1-4","Ingatkan guru: hari pertama masuk Rabu 6 Januari 2027 dan perangkat ajar lengkap."],
+  ["hp1-5","Pastikan menu Jadwal di web siap dibuka Kamis 7 Januari 2027."]
+ ]]
+];
+var BAHAN=[
+ ["Agenda rapat dan templat notulen","Rundown 13 sesi beserta format pencatatan keputusan, penanggung jawab, dan tenggat.","Digital",""],
+ ["Jadwal pelajaran 6 hari dan SK pembagian tugas","Jadwal mengajar tiap guru dan pembagian tugas semester genap, dibagikan pada rapat.","Cetak",""],
+ ["Kalender akademik semester genap","Tanggal penting Januari–Juni 2027, termasuk rangkaian TKA dan ASAT.","Cetak · Digital",""],
+ ["Ringkasan Rapor Pendidikan dan 13 prioritas RKT","Skor indikator, sorotan masalah terberat, dan fokus pembenahan semester genap.","Digital","rapor"],
+ ["Format perangkat ajar dan KKTP","Format CP/TP/ATP, modul ajar/RPP, LKPD, instrumen asesmen, dan KKTP resmi.","Digital",""],
+ ["Panduan asesmen, CBT, dan e-Rapor","Alur kisi-kisi, bank soal CBT, pengisian nilai, remedial, dan pengayaan.","Digital",""],
+ ["Program Pengembangan Diri dan format Jurnal Diri Murid","Sabtu Berkarya, Bintang Karakter bulanan, dan format jurnal mingguan wali kelas.","Cetak · Digital",""],
+ ["Tautan layanan digital guru","Dokumen Guru, Panduan Mapel Fase D, Jurnal Mengajar Daring, dan Refleksi Guru.","Tautan","tautan"]
+];
+var cekRapat={};
+try{cekRapat=JSON.parse(localStorage.getItem("rapat-awal-semester-genap-2027")||"{}")||{};}catch(e){cekRapat={};}
+function simpanCekRapat(){try{localStorage.setItem("rapat-awal-semester-genap-2027",JSON.stringify(cekRapat));}catch(e){}}
+function totalCekRapat(){return CEKLIST.reduce(function(a,g){return a+g[2].length;},0);}
+function selesaiCekRapat(){return CEKLIST.reduce(function(a,g){return a+g[2].filter(function(x){return cekRapat[x[0]];}).length;},0);}
+function viewRapat(){
+ var total=totalCekRapat(),done=selesaiCekRapat();
+ var h='<section class="hero"><div class="hero-flex"><div class="grow" style="min-width:0">'+
+  '<p class="kick">'+icon("users",14)+' Rapat Persiapan Semester Genap 2026/2027</p>'+
+  '<h2>Senin, 4 Januari 2027 · 08.00–11.30 WIB</h2>'+
+  '<div class="pills"><span class="pill">Murid masuk Rabu, 6 Januari 2027</span><span class="pill">13 sesi + jeda</span>'+
+  '<span class="pill">Menu Jadwal dibuka 7 Januari 2027</span></div></div>'+
+  '<div class="big600"><p class="n">210</p><p class="d">menit · 3,5 jam</p></div></div>'+
+  '<p class="note">Satu rapat untuk menyepakati arah semester genap: evaluasi ganjil, Rapor Pendidikan dan RKT, kalender akademik, jadwal 6 hari final dan pembagian tugas, perangkat ajar, asesmen/CBT/e-Rapor, Program Pengembangan Diri, layanan digital, supervisi, kesiapan TKA, dan iklim keamanan — ditutup dengan daftar keputusan tertulis berpenanggung jawab dan bertenggat.</p></section>';
+ h+='<nav class="jump" aria-label="Bagian halaman Rapat Awal Semester">'+
+  [["rapat-tujuan","Tujuan"],["rapat-rundown","Rundown"],["rapat-keputusan","Keputusan"],["rapat-ceklis","Ceklist Persiapan"],["rapat-bahan","Bahan Dibagikan"]].map(function(j){
+   return '<a href="#'+j[0]+'">'+j[1]+'</a>';}).join("")+'</nav>';
+
+ h+='<div id="rapat-tujuan">'+sec("check","Tujuan Rapat","Empat hal yang harus beres sebelum murid masuk Rabu, 6 Januari 2027.")+'</div>';
+ var tujuan=[
+  ["gauge","ic-blue","Satu arah pembenahan","Seluruh guru memahami capaian Rapor Pendidikan dan fokus RKT semester genap: kualitas pembelajaran, pelatihan guru, dan belanja berpihak pada mutu."],
+  ["clock","ic-gold","Jadwal dan tugas pasti","Jadwal 6 hari final dan SK pembagian tugas diterima tiap guru pada rapat ini, berlaku mulai 6 Januari 2027."],
+  ["book","ic-green","Pembelajaran siap jalan","Perangkat ajar, asesmen/CBT/e-Rapor, Program Pengembangan Diri, dan kesiapan TKA kelas IX jelas penanggung jawabnya."],
+  ["clip","ic-amber","Keputusan tertulis","Rapat berakhir dengan daftar keputusan, penanggung jawab, dan tenggat — bukan sekadar wacana. Notulen dibagikan 5 Januari 2027."]
+ ];
+ h+='<div class="goalgrid">'+tujuan.map(function(x){
+  return '<article class="card goal"><span class="ic '+x[1]+'">'+icon(x[0],18)+'</span><h3>'+esc(x[2])+'</h3><p>'+esc(x[3])+'</p></article>';
+ }).join("")+'</div>';
+
+ h+='<div id="rapat-rundown">'+sec("cal","Rundown Rapat","13 sesi pukul 08.00–11.30 WIB. Tiap sesi menyebut penanggung jawab dan hasil yang diharapkan.")+'</div>';
+ var nomor=0;
+ h+='<ol class="timeline">'+RUNDOWN.map(function(r){
+  var jeda=r[1]==="Jeda"; if(!jeda)nomor++;
+  return '<li class="tl-item'+(jeda?" jeda":"")+'"><span class="tl-dot" aria-hidden="true">'+(jeda?icon("clock",16):nomor)+'</span>'+
+   '<article class="tl-card"><div class="tl-top"><span class="tl-time">'+esc(r[0])+' WIB</span>'+
+   '<span class="badge b-dim">'+esc(r[2])+'</span></div>'+
+   '<h3>'+esc(r[1])+'</h3><ul class="tl-points">'+r[3].map(function(p){return '<li>'+p+'</li>';}).join("")+'</ul>'+
+   (r[4]?'<p class="tl-hasil"><b>Hasil sesi:</b> '+esc(r[4])+'</p>':"")+'</article></li>';
+ }).join("")+'</ol>';
+
+ h+='<div id="rapat-keputusan">'+sec("scale","Daftar Keputusan yang Harus Diambil","12 keputusan beserta penanggung jawab dan tenggatnya; dibacakan ulang pada sesi penegasan pukul 11.05–11.30.")+'</div>';
+ h+='<ul class="grid2" style="list-style:none;margin:0;padding:0">'+KEPUTUSAN.map(function(k,i){
+  return '<li class="card"><div class="flexrow"><span class="rank">'+(i+1)+'</span><div class="grow">'+
+   '<div class="row-top"><p class="t">'+esc(k[0])+'</p><span class="badge '+k[2]+'">'+esc(k[1])+'</span></div>'+
+   '<p class="meta">'+esc(k[5])+'</p>'+
+   '<div class="dec-meta"><span class="badge b-blue">'+esc(k[3])+'</span><span class="badge b-gold">'+esc(k[4])+'</span></div>'+
+   '</div></div></li>';
+ }).join("")+'</ul>';
+
+ h+='<div id="rapat-ceklis">'+sec("clip","Ceklist Persiapan H-7 sampai H+1","Centang tersimpan di peramban ini saja, untuk dipakai Waka Kurikulum menyiapkan rapat.")+'</div>';
+ h+='<section class="card" style="margin-bottom:16px" aria-label="Kemajuan persiapan rapat"><div class="progress-wrap">'+
+  '<div class="grow"><p style="margin:0;font-size:14px;font-weight:700">Kemajuan persiapan</p>'+
+  '<div class="bar" role="img" aria-label="'+done+' dari '+total+' persiapan selesai"><i id="cek-bar" style="width:'+(total?done/total*100:0)+'%"></i></div></div>'+
+  '<p class="progress-num"><span id="cek-done">'+done+'</span><span style="font-size:16px;color:var(--dim)">/'+total+'</span></p>'+
+  '<button type="button" class="reset-btn" id="cek-reset">Atur ulang centang</button></div></section>';
+ h+=CEKLIST.map(function(g){
+  return '<section class="check-group" aria-label="Persiapan '+esc(g[0])+'"><div class="check-head"><h3>'+esc(g[0])+'</h3><span>'+esc(g[1])+'</span></div>'+
+   '<ul class="check-list">'+g[2].map(function(x){
+    return '<li class="check-item"><label><input type="checkbox" data-cek="'+x[0]+'" aria-label="'+esc(x[1])+'"'+(cekRapat[x[0]]?" checked":"")+'><span>'+esc(x[1])+'</span></label></li>';
+   }).join("")+'</ul></section>';
+ }).join("");
+
+ h+='<div id="rapat-bahan">'+sec("folder","Bahan yang Dibagikan ke Guru","Delapan bahan rapat; yang bertanda tautan dibuka dari menu lain di web ini.")+'</div>';
+ h+='<div class="grid2">'+BAHAN.map(function(b){
+  var inner='<span class="ic">'+icon("book",19)+'</span><span class="grow">'+
+   '<span style="display:block;font-weight:700;line-height:1.4">'+esc(b[0])+'</span>'+
+   '<span class="meta" style="display:block;margin-top:4px">'+esc(b[1])+'</span>'+
+   '<span class="pills"><span class="badge b-dim">'+esc(b[2])+'</span></span></span>';
+  return b[3]
+   ? '<button type="button" class="card linkcard" data-go="'+b[3]+'" style="text-align:left;width:100%">'+inner+'<span class="ext">'+icon("arrow",16)+'</span></button>'
+   : '<div class="card linkcard">'+inner+'</div>';
+ }).join("")+'</div>';
+
+ h+='<div>'+sec("spark","Sesudah Rapat","Empat tanggal penentu pekan pertama semester genap.")+'</div>';
+ var sesudah=[
+  ["Selasa, 5 Jan 2027","Notulen dibagikan","Daftar keputusan dan tindak lanjut dikirim ke seluruh guru dan penanggung jawab."],
+  ["Rabu, 6 Jan 2027","Hari pertama masuk","Semester genap dimulai; perangkat ajar lengkap dan pendaftaran peserta TKA dibuka."],
+  ["Kamis, 7 Jan 2027","Menu Jadwal dibuka","Jadwal pelajaran 6 hari dapat diakses umum melalui web ini."],
+  ["Sabtu, 9 Jan 2027","Pramuka / Sabtu Berkarya","Kegiatan Sabtu jam 1–2 pertama, bergantian tiap pekan; Bintang Karakter Januari: Disiplin."]
+ ];
+ h+='<div class="aftergrid">'+sesudah.map(function(x){
+  return '<article class="card after"><p class="when">'+esc(x[0])+'</p><h3>'+esc(x[1])+'</h3><p>'+esc(x[2])+'</p></article>';
+ }).join("")+'</div>';
+ return h;
+}
+
 function viewTautan(){
  var h='<p class="intro">14 layanan dan halaman sekolah yang sudah berjalan, dikelompokkan menurut penggunanya.</p>';
  LINK_GROUPS.forEach(function(g){
@@ -830,10 +1072,24 @@ function bind(){
  });
  var c=document.getElementById("jclear");
  if(c)c.addEventListener("click",function(){jQuery="";render(false);var n=document.getElementById("jsearch");if(n)n.focus();});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-cek]"),function(box){
+  box.addEventListener("change",function(){
+   if(box.checked)cekRapat[box.getAttribute("data-cek")]=1;
+   else delete cekRapat[box.getAttribute("data-cek")];
+   simpanCekRapat();
+   var total=totalCekRapat(),done=selesaiCekRapat();
+   var num=document.getElementById("cek-done"),bar=document.getElementById("cek-bar");
+   if(num)num.textContent=done;
+   if(bar){bar.style.width=(total?done/total*100:0)+"%";
+    bar.parentNode.setAttribute("aria-label",done+" dari "+total+" persiapan selesai");}
+  });
+ });
+ var reset=document.getElementById("cek-reset");
+ if(reset)reset.addEventListener("click",function(){cekRapat={};simpanCekRapat();render();});
 }
 function render(){
  renderNav();
- var views={dashboard:viewDashboard,kebutuhan:viewKebutuhan,rencana:viewRencana,kalender:viewKalender,rapor:viewRapor,jadwal:viewJadwal,tautan:viewTautan};
+ var views={dashboard:viewDashboard,kebutuhan:viewKebutuhan,rencana:viewRencana,kalender:viewKalender,rapor:viewRapor,rapat:viewRapat,jadwal:viewJadwal,tautan:viewTautan};
  document.getElementById("app").innerHTML=views[tab]();
  bind();
 }
