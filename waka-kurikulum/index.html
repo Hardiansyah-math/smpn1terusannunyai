@@ -238,14 +238,6 @@ details.rkt .rkt-body{padding:0 16px 18px 62px}
 .impl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
 .impl li{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 10px;font-size:14px;line-height:1.55;color:var(--dim)}
 .impl li span:first-child{flex:1 1 200px}
-.arkas-month{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin:22px 0 10px}
-.arkas-month h3{margin:0;font-size:16px;font-weight:800}
-.arkas-month .tot{margin-left:auto;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
-.arkas-row{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--border)}
-.arkas-row:first-of-type{border-top:0}
-.arkas-row .amt{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.totalbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:16px;padding:18px 20px;border-radius:var(--radius);background:var(--accent);color:var(--on-accent);box-shadow:0 12px 28px rgba(47,111,208,.25)}
-.totalbar .big{margin-left:auto;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
 .akre-hero{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
 .grade{width:96px;height:96px;flex-shrink:0;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(150deg,var(--gold-soft),var(--surface));border:1px solid var(--border);box-shadow:var(--shadow)}
 .grade .g{font-size:44px;font-weight:800;line-height:1;color:var(--gold)}
@@ -309,7 +301,6 @@ var P={
  award:'<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
  shield:'<path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/>',
  chev:'<path d="m6 9 6 6 6-6"/>',
- wallet:'<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M21 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4Z"/>',
  folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
  grad:'<path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/>'
 };
@@ -536,8 +527,8 @@ function viewKalender(){
 }
 
 
-/* ---------- Rapor Pendidikan, RKT/ARKAS & Akreditasi ---------- */
-/* Sumber: RKT dan ARKAS Rapor Pendidikan Tahun 2025 (berkas sekolah, NPSN 10801924)
+/* ---------- Rapor Pendidikan, RKT & Akreditasi ---------- */
+/* Sumber: RKT Rapor Pendidikan Tahun 2025 (berkas sekolah, NPSN 10801924)
    serta ceklist arsip bukti akreditasi 27 Desember 2026. */
 var INDIKATOR=[
  ["A.1","Kemampuan literasi","91,11","%",91.11,"Baik","Membaca teks sastra 71,90; mengevaluasi dan merefleksikan isi teks 70,50."],
@@ -569,18 +560,6 @@ var RKT=[
  ["D.19 Tujuh Kebiasaan Anak Indonesia Hebat (7,32 – Sedang)","D.19.3 Berolahraga (6,25 – Kurang)","Pembiasaan berolahraga bagi peserta didik",[["Senam pagi atau kegiatan Jumat sehat dan ekstrakurikuler olahraga rutin",0],["Pengadaan perlengkapan olahraga untuk mendukung kegiatan",1]]],
  ["E.7 Indeks fasilitas satuan pendidikan (66,14 – Sedang)","E.7.6 Indeks kelayakan ruang (0 – Kurang)","Pendataan kondisi ruang di Dapodik dan pengusulan rehabilitasi",[["Verifikasi data kondisi ruang di Dapodik dan pengajuan usulan rehabilitasi ke Dinas Pendidikan",0]]]
 ];
-var ARKAS=[
- ["Januari","Perlengkapan olahraga (bola, net, dan sejenisnya)","1 paket × Rp2.500.000",2500000,"Pelaksanaan kegiatan pembelajaran dan kesiswaan"],
- ["Februari","Honorarium narasumber IHT (1 narasumber × 2 hari)","2 orang/hari × Rp1.000.000",2000000,"Peningkatan kompetensi guru mata kelas dan mata pelajaran"],
- ["Februari","Konsumsi peserta IHT (30 orang × 2 hari)","60 orang/hari × Rp50.000",3000000,"Peningkatan kompetensi guru mata kelas dan mata pelajaran"],
- ["Maret","Honorarium narasumber sosialisasi pencegahan kekerasan","1 orang/hari × Rp1.000.000",1000000,"Peningkatan kompetensi guru mata kelas dan mata pelajaran"],
- ["Maret","Cetak poster dan spanduk pencegahan kekerasan","10 lembar × Rp75.000",750000,"Pelaksanaan kegiatan pembelajaran dan kesiswaan"],
- ["Maret","Rambu jalur evakuasi dan penanda titik kumpul","1 paket × Rp2.500.000",2500000,"Pengadaan sarana dan prasarana keselamatan sekolah"],
- ["Maret","Kotak P3K lengkap isi","3 buah × Rp300.000",900000,"Pengadaan sarana dan prasarana keselamatan sekolah"],
- ["Agustus","Alat peraga aljabar","5 set × Rp400.000",2000000,"Pengadaan alat peraga dan media pembelajaran"],
- ["Agustus","Buku bacaan sastra dan non-teks","40 eksemplar × Rp75.000",3000000,"Pengembangan perpustakaan"],
- ["Oktober","Bahan dan perlengkapan projek serta pameran karakter","1 paket × Rp3.000.000",3000000,"Pelaksanaan kegiatan pembelajaran dan kesiswaan"]
-];
 var STANDAR=[["Standar Isi",93],["Standar Proses",90],["Standar Pembiayaan",90],["Sarana dan Prasarana",89],["Standar Kelulusan",86],["Standar Pengelolaan",81],["Pendidik dan Tenaga Kependidikan",75]];
 var ARSIP=[
  ["Kinerja Guru dalam Pembelajaran","users",["CP/TP/ATP dan RPP/modul ajar tiap mata pelajaran","Bahan ajar dan LKPD","Instrumen asesmen, kisi-kisi, bank soal, dan analisis hasil belajar","Program remedial dan pengayaan beserta buktinya","Jurnal mengajar guru","Hasil supervisi akademik dan tindak lanjutnya","Bukti pengembangan profesi guru (pelatihan, MGMP, komunitas belajar)"]],
@@ -588,18 +567,17 @@ var ARSIP=[
  ["Iklim Lingkungan Belajar","shield",["Program pencegahan perundungan/kekerasan dan tim pencegahannya (TPPK)","Tata tertib dan pembinaan karakter murid","Program pengembangan diri dan ekstrakurikuler, termasuk Pramuka","Bukti layanan bimbingan dan konseling","Dokumentasi kebersihan, keamanan, dan kenyamanan lingkungan","Kemitraan dengan orang tua dan masyarakat"]],
  ["Hasil Belajar Murid","chart",["Rekap nilai rapor dan hasil asesmen sumatif","Hasil Asesmen Nasional / Rapor Pendidikan","Data kelulusan dan kelanjutan studi lulusan","Prestasi murid akademik dan nonakademik","Karya dan portofolio murid"]]
 ];
-function rupiah(n){return "Rp"+n.toLocaleString("id-ID");}
 function katBadge(k){return '<span class="badge '+(k==="Baik"?"b-green":k==="Sedang"?"b-amber":"b-red")+'">'+k+'</span>';}
 function viewRapor(){
  var h='<section class="hero"><div class="hero-flex"><div class="grow" style="min-width:0">'+
   '<p class="kick">'+icon("chart",14)+' Rapor Pendidikan Tahun 2025 · Perencanaan Berbasis Data</p>'+
   '<h2>Literasi dan numerasi kuat, kualitas pembelajaran jadi pekerjaan rumah</h2>'+
   '<div class="pills"><span class="pill">NPSN 10801924</span><span class="pill">13 prioritas RKT</span>'+
-  '<span class="pill">Rancangan ARKAS '+rupiah(20650000)+'</span><span class="pill">Akreditasi B</span></div></div>'+
+  '<span class="pill">Akreditasi B</span></div></div>'+
   '<div class="big600"><p class="n">91,11%</p><p class="d">Literasi · kategori Baik</p></div></div>'+
-  '<p class="note">Analisis ini disusun dari Rencana Kerja Tahunan (RKT) berbasis Rapor Pendidikan Tahun 2025 dan rancangan ARKAS sekolah. Kekuatan sekolah ada pada literasi (91,11%) dan numerasi (82,22%); yang paling perlu dibenahi adalah kualitas pembelajaran (60,96), pengalaman pelatihan PTK (0), dan pemanfaatan sumber daya untuk mutu (25,27).</p></section>';
+  '<p class="note">Analisis ini disusun dari Rencana Kerja Tahunan (RKT) berbasis Rapor Pendidikan Tahun 2025. Kekuatan sekolah ada pada literasi (91,11%) dan numerasi (82,22%); yang paling perlu dibenahi adalah kualitas pembelajaran (60,96), pengalaman pelatihan PTK (0), dan pemanfaatan sumber daya untuk mutu (25,27).</p></section>';
  h+='<nav class="jump" aria-label="Bagian halaman Rapor Pendidikan">'+
-  [["rp-indikator","Indikator"],["rp-sorotan","Sorotan"],["rp-rkt","13 Prioritas RKT"],["rp-arkas","ARKAS"],["rp-akreditasi","Akreditasi"],["rp-arsip","Arsip Bukti"]].map(function(j){
+  [["rp-indikator","Indikator"],["rp-sorotan","Sorotan"],["rp-rkt","13 Prioritas RKT"],["rp-akreditasi","Akreditasi"],["rp-arsip","Arsip Bukti"]].map(function(j){
    return '<a href="#'+j[0]+'">'+j[1]+'</a>';}).join("")+'</nav>';
 
  h+='<div id="rp-indikator">'+sec("gauge","Indikator Utama","Delapan indikator prioritas Rapor Pendidikan Tahun 2025. Warna batang mengikuti kategori capaian.")+'</div>';
@@ -631,21 +609,6 @@ function viewRapor(){
      return '<li><span>'+esc(x[0])+'</span><span class="badge '+(x[1]?"b-gold":"b-dim")+'">'+(x[1]?"Butuh biaya":"Tanpa biaya")+'</span></li>';
    }).join("")+'</ul></div></details>';
  }).join("")+'</div>';
-
- h+='<div id="rp-arkas">'+sec("wallet","Rancangan ARKAS","10 kegiatan benahi yang membutuhkan biaya, direncanakan pada tahun anggaran 2027.")+'</div>';
- var bulan="";var perBulan={};
- ARKAS.forEach(function(a){perBulan[a[0]]=(perBulan[a[0]]||0)+a[3];});
- h+='<section class="card" aria-label="Rincian rancangan ARKAS per bulan">';
- ARKAS.forEach(function(a){
-  if(a[0]!==bulan){bulan=a[0];
-   h+='<div class="arkas-month"><h3>'+bulan+' 2027</h3><span class="tot">'+rupiah(perBulan[bulan])+'</span></div>';}
-  h+='<div class="arkas-row"><div class="grow"><p style="margin:0;font-weight:700;line-height:1.4">'+esc(a[1])+'</p>'+
-   '<p class="meta" style="margin-top:3px">'+esc(a[2])+' · '+esc(a[4])+'</p></div>'+
-   '<span class="amt">'+rupiah(a[3])+'</span></div>';
- });
- h+='</section><div class="totalbar"><span><b>Total rancangan ARKAS</b><br><span style="font-size:13px;opacity:.85">10 kegiatan · Januari–Oktober 2027</span></span>'+
-  '<span class="big">'+rupiah(20650000)+'</span></div>'+
-  '<p class="meta" style="margin-top:12px">Jumlah dan harga satuan adalah perkiraan awal: honorarium narasumber memakai contoh templat Rp1.000.000 per orang/hari dan konsumsi IHT dihitung untuk 30 peserta. Sesuaikan dengan standar harga dan harga pasar setempat, cocokkan nama kegiatan dengan padanan resmi ARKAS, dan pastikan totalnya tidak melebihi pagu BOSP sekolah.</p>';
 
  h+='<div id="rp-akreditasi">'+sec("award","Arsip Bukti Akreditasi","Peringkat dan nilai standar dari data publik, beserta ceklist bukti menurut Instrumen Akreditasi 2024.")+'</div>';
  h+='<section class="card"><div class="akre-hero"><div class="grade"><span class="g">B</span><span class="gl">Akreditasi</span></div>'+
