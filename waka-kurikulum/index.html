@@ -305,6 +305,41 @@ details.rkt .rkt-body{padding:0 16px 18px 62px}
 .after .when{margin:0;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
 .after h3{margin:6px 0 0;font-size:15px;font-weight:800;line-height:1.4}
 .after p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--dim)}
+/* Komunitas Belajar */
+[id^="kombel-"]{scroll-margin-top:92px}
+.cycle{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+@media(min-width:1024px){.cycle{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:640px) and (max-width:1023px){.cycle{grid-template-columns:repeat(3,1fr)}}
+.cycle li{position:relative;padding:18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
+.cycle .step-no{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:15px}
+.cycle li:last-child .step-no{background:var(--gold);color:#fff}
+.cycle h3{margin:12px 0 0;font-size:15px;font-weight:800;line-height:1.35}
+.cycle p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--dim)}
+.cycle .arrow-next{position:absolute;top:26px;right:-13px;z-index:1;color:var(--gold);display:none}
+@media(min-width:1024px){.cycle li:not(:last-child) .arrow-next{display:block}}
+.kb-scores{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:1024px){.kb-scores{grid-template-columns:repeat(4,1fr);gap:16px}}
+.kb-month{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;width:58px;min-height:58px;border-radius:16px;background:var(--accent-soft);color:var(--accent);text-align:center;padding:6px 2px}
+.kb-month b{display:block;font-size:19px;line-height:1;font-variant-numeric:tabular-nums}
+.kb-month span{display:block;margin-top:3px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+details.rkt .kb-month{margin-top:0}
+.kb-kaitan{white-space:normal;text-align:left;line-height:1.45}
+.formatbar{display:flex;gap:4px;margin-top:4px}
+.formatbar span{display:flex;align-items:center;justify-content:center;min-width:0;height:48px;border-radius:12px;color:#fff;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.formatbar .f1{background:#2f6fd0}.formatbar .f2{background:#1c8a6b}.formatbar .f3{background:#a87f26}.formatbar .f4{background:#7a5aa6}
+@media(prefers-color-scheme:dark){.formatbar span{color:#0d1830}.formatbar .f1{background:#8db4ff}.formatbar .f2{background:#5fd3ae}.formatbar .f3{background:#e0c06a}.formatbar .f4{background:#c4a8ec}}
+.formatgrid{display:grid;gap:12px;margin-top:14px}
+@media(min-width:1024px){.formatgrid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:640px) and (max-width:1023px){.formatgrid{grid-template-columns:1fr 1fr}}
+.formatgrid .card{padding:16px}
+.formatgrid .mins{margin:0;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.formatgrid h3{margin:6px 0 0;font-size:15px;font-weight:800;line-height:1.35}
+.formatgrid p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--dim)}
+.rolegrid{display:grid;gap:12px}
+@media(min-width:1024px){.rolegrid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:640px) and (max-width:1023px){.rolegrid{grid-template-columns:1fr 1fr}}
+.obs-flow{display:grid;gap:12px}
+@media(min-width:1024px){.obs-flow{grid-template-columns:repeat(3,1fr);gap:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media print{aside,.seg,.search,.filters,.go{display:none!important}main{padding:0}}
 </style>
@@ -357,7 +392,11 @@ var P={
  shield:'<path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/>',
  chev:'<path d="m6 9 6 6 6-6"/>',
  folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
- grad:'<path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/>'
+ grad:'<path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/>',
+ eye:'<path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+ msg:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/>',
+ refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>'
 };
 function icon(n,s){return '<svg width="'+(s||18)+'" height="'+(s||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[n]+'</svg>';}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -465,6 +504,7 @@ var TABS=[
  ["dashboard","Dashboard","grid"],["kebutuhan","Peta Kebutuhan","gauge"],
  ["rencana","Rencana Kerja","clip"],["kalender","Kalender","cal"],
  ["rapor","Rapor Pendidikan","chart"],["rapat","Rapat Awal Semester","users"],
+ ["kombel","Komunitas Belajar","msg"],
  ["jadwal","Jadwal","clock"],["tautan","Pusat Tautan","link"]
 ];
 var tab="dashboard";
@@ -885,6 +925,202 @@ function viewRapat(){
  return h;
 }
 
+/* ---------- Komunitas Belajar Semester Genap ---------- */
+/* Program Kombel Januari–Juni 2027: satu tema sebulan, berdasar
+   Pembelajaran Mendalam dan prioritas RKT Rapor Pendidikan 2025.
+   Tanggal pertemuan adalah usulan untuk disepakati pada rapat
+   persiapan Senin, 4 Januari 2027. */
+var KOMBEL_SIKLUS=[
+ ["Melihat data kelas","Berangkat dari bukti: hasil asesmen, karya murid, dan catatan kelas — bukan dari dugaan."],
+ ["Mempelajari satu praktik","Satu praktik baik dimodelkan fasilitator, bukan ceramah panjang tentang banyak teori."],
+ ["Mencoba di kelas","Tiap guru menerapkan praktik itu di kelasnya sendiri dalam dua pekan berikutnya."],
+ ["Diobservasi sejawat","Rekan guru mengamati fokus yang disepakati dan mencatat bukti belajar murid."],
+ ["Refleksi dan produk","Hasil percobaan direfleksikan di pertemuan berikutnya dan menjadi produk guru."]
+];
+var KOMBEL_SKOR=[
+ ["D.1","Kualitas pembelajaran","60,96",60.96,"Sedang","Pekerjaan rumah utama semester ini."],
+ ["D.1.3","Metode pembelajaran","58,10",58.10,"Sedang","Hanya naik 0,10 dari 2024 — aktivasi kognitif belum merata."],
+ ["D.2.3","Penerapan praktik inovatif","62,21",62.21,"Sedang","Inovasi ada, tetapi belum jadi kebiasaan semua guru."],
+ ["C.3","Pengalaman pelatihan PTK","0",0,"Kurang","Belum tercatat di Ruang GTK — Kombel jadi jalan menutupnya."]
+];
+var KOMBEL_TEMA=[
+ ["20","Jan","Rabu, 20 Januari 2027","Pembelajaran Mendalam di Kelas Nyata","D.1.3 Metode pembelajaran 58,10",
+  ["Prinsip Pembelajaran Mendalam: pembelajaran yang <b>berkesadaran, bermakna, dan menggembirakan</b>, dengan pengalaman belajar memahami – mengaplikasi – merefleksi.",
+   "Aktivasi kognitif yang bisa langsung dipakai: pertanyaan pemantik, diskusi berpasangan (think–pair–share), dan refleksi akhir pelajaran.",
+   "Membedah satu RPP/modul ajar contoh: di mana murid berpikir, di mana murid hanya menyalin."],
+  "Fasilitator memodelkan 15 menit pembelajaran beraktivasi kognitif; guru berpasangan merevisi satu RPP miliknya.",
+  "Revisi satu RPP/modul ajar beraktivasi kognitif per guru, lengkap dengan pertanyaan pemantik dan lembar refleksi murid.",
+  "RPP hasil revisi diajarkan dalam dua pekan; satu rekan mengamati aktivasi kognitifnya."],
+ ["24","Feb","Rabu, 24 Februari 2027","Asesmen Diagnostik dan Pembelajaran Berdiferensiasi","A.1.2 Literasi sastra 71,90 · A.2.5 Mengetahui (L1) 58,39",
+  ["Asesmen diagnostik awal bab yang singkat untuk memetakan kesiapan murid sebelum mengajar.",
+   "Mengajar sesuai level kesiapan (TaRL): pengelompokan fleksibel, tugas bertingkat, dan pendampingan (scaffolding) yang dilepas bertahap.",
+   "Menguatkan literasi sastra: gerakan 15 menit membaca dan bedah teks sastra singkat di kelas."],
+  "Guru membawa hasil diagnostik satu kelas, menyusun peta kesiapan, lalu membuat LKPD bertingkat bersama rekan semapel.",
+  "Peta kesiapan satu kelas dan satu LKPD bertingkat (tiga level) per guru.",
+  "LKPD bertingkat dipakai di kelas; hasil belajar tiap level dibandingkan pada pertemuan Maret."],
+ ["3","Mar","Rabu, 3 Maret 2027","Kelas yang Inklusif dan Berkarakter","D.10.3 Disabilitas 58,60 · D.6.1 Kesetaraan gender 61,95 · A.3.5 Kebinekaan global 53,72",
+  ["Pembelajaran responsif budaya dan inklusif: kesetaraan gender, sikap terhadap disabilitas, dan penghargaan kebinekaan.",
+   "Pencegahan perundungan dan kekerasan di kelas: peran TPPK, kanal pengaduan yang aman, dan bahasa guru yang tidak melabeli.",
+   "Menyusun kesepakatan kelas bersama murid dan kerja kelompok yang beragam dengan pendampingan teman sebaya."],
+  "Bedah kasus kelas (tanpa menyebut nama murid), lalu wali kelas menyusun draf kesepakatan kelas inklusif rombelnya.",
+  "Kesepakatan kelas inklusif tiap rombel dan satu aktivitas kolaborasi beragam per guru.",
+  "Kesepakatan kelas ditempel dan dijalankan; wali kelas melaporkan dinamikanya pada pertemuan April."],
+ ["7","Apr","Rabu, 7 April 2027","Teknologi dan Media Interaktif yang Masuk Akal","D.2.3 Praktik inovatif 62,21",
+  ["Kriteria media yang baik: mengaktifkan pikiran murid, bukan sekadar tayangan — interaktif, ada umpan balik, dan terhubung tujuan pembelajaran.",
+   "Memanfaatkan media interaktif dan CBT sekolah yang sudah berjalan untuk latihan dan asesmen formatif.",
+   "Memakai AI secara bijak: membantu menyusun bahan dan soal, dengan verifikasi guru; penilaian dan keputusan akhir tetap di tangan guru."],
+  "Galeri media: guru mencoba media interaktif rekan, memberi masukan, lalu menyempurnakan media miliknya.",
+  "Satu media interaktif per guru yang sudah dicoba rekan dan siap dipakai di kelas.",
+  "Media dipakai pada pembelajaran April; bukti respons murid dibawa ke pertemuan Mei."],
+ ["5","Mei","Rabu, 5 Mei 2027","Asesmen yang Berkualitas dan Bank Soal Bersama","Kesiapan ASAJ, ASAT, dan TKA",
+  ["Menyusun kisi-kisi terhubung tujuan pembelajaran dan soal bernalar berbasis konteks, bukan hafalan semata.",
+   "Telaah sejawat butir soal: kesesuaian indikator, kejelasan bahasa, dan kualitas pengecoh.",
+   "Analisis hasil asesmen untuk remedial dan pengayaan, serta pemetaan kesiapan ASAJ kelas IX, ASAT kelas VII–VIII, dan TKA."],
+  "Telaah silang soal antarguru semapel; butir yang lolos telaah masuk bank soal bersama.",
+  "Bank soal bersama yang sudah ditelaah sejawat per mata pelajaran dan analisis satu hasil ulangan per guru.",
+  "Bank soal dipakai untuk ASAJ/ASAT; hasil analisis menjadi dasar remedial dan pengayaan."],
+ ["9","Jun","Rabu, 9 Juni 2027","Refleksi dan Pameran Praktik Baik","Arsip bukti akreditasi · kinerja guru",
+  ["Menyusun cerita praktik baik: masalah kelas, praktik yang dicoba, bukti hasil belajar murid, dan refleksinya.",
+   "Mengkurasi bukti semester ini menjadi arsip akreditasi komponen kinerja guru dalam pembelajaran.",
+   "Menetapkan satu fokus perbaikan tiap guru untuk semester ganjil berikutnya."],
+  "Pameran praktik baik: tiap guru mempresentasikan satu praktik inovatif semester ini beserta bukti hasil belajar muridnya.",
+  "Portofolio praktik baik satu halaman per guru dan dokumentasi pameran untuk arsip sekolah.",
+  "Praktik terbaik didokumentasikan sebagai arsip akreditasi dan bahan Kombel semester ganjil."]
+];
+var KOMBEL_FORMAT=[
+ ["15 menit","#2f6fd0","Melihat data dan hasil kelas","Membuka pertemuan dengan bukti: hasil percobaan bulan lalu, karya murid, atau data asesmen singkat."],
+ ["25 menit","#1c8a6b","Pemodelan praktik","Fasilitator atau guru praktik baik memperagakan praktik bulan ini, guru lain berperan sebagai murid."],
+ ["30 menit","#a87f26","Bedah RPP, LKPD, atau soal bersama","Kerja berpasangan atau semapel menghasilkan produk bulan ini, bukan hanya catatan."],
+ ["20 menit","#7a5aa6","Komitmen dan jadwal observasi","Tiap guru menyebut praktik yang akan dicoba dan menyepakati jadwal observasi sejawatnya."]
+];
+var KOMBEL_PERAN=[
+ ["Kepala Sekolah","grad","ic-gold","Penanggung jawab program: mengesahkan jadwal, membuka pertemuan pertama, dan menghubungkan Kombel dengan supervisi akademik."],
+ ["Waka Kurikulum","clip","ic-blue","Koordinator program: menyusun tema dan jadwal, menyiapkan bahan, memantau produk guru dan tindak lanjutnya."],
+ ["Fasilitator bergilir","spark","ic-green","Guru dengan praktik baik pada tema bulan itu: memodelkan praktik dan memandu bedah perangkat. Bergilir agar semua guru pernah berbagi."],
+ ["Guru peserta","users","ic-blue","Membawa data kelas dan perangkatnya, mencoba satu praktik tiap bulan, dan menghasilkan produk yang ditetapkan."],
+ ["Observer sejawat","eye","ic-amber","Mengamati fokus yang disepakati, mencatat bukti belajar murid, dan memberi umpan balik reflektif — bukan menilai."],
+ ["Operator / admin","folder","ic-gold","Mendokumentasikan pertemuan, mengarsipkan bukti, dan memantau unggahan pelatihan guru di Ruang GTK."]
+];
+function viewKombel(){
+ var h='<section class="hero"><div class="hero-flex"><div class="grow" style="min-width:0">'+
+  '<p class="kick">'+icon("msg",14)+' Komunitas Belajar · Semester Genap 2026/2027</p>'+
+  '<h2>Satu tema sebulan, satu praktik dicoba, satu produk dibawa pulang</h2>'+
+  '<div class="pills"><span class="pill">6 pertemuan · Januari–Juni 2027</span><span class="pill">90 menit per pertemuan</span>'+
+  '<span class="pill">Observasi sejawat nonmenilai</span></div></div>'+
+  '<div class="big600"><p class="n">6</p><p class="d">tema · 6 produk guru</p></div></div>'+
+  '<p class="note">Komunitas Belajar (Kombel) bukan ceramah tambahan. Kombel adalah siklus kerja guru: melihat data kelas, mempelajari satu praktik, mencobanya di kelas, diobservasi sejawat, lalu direfleksikan. Setiap pertemuan berakhir dengan produk yang dipakai di kelas — dan buktinya tercatat, menjawab skor pengalaman pelatihan PTK yang masih 0.</p></section>';
+ h+='<nav class="jump" aria-label="Bagian halaman Komunitas Belajar">'+
+  [["kombel-siklus","Prinsip"],["kombel-dasar","Dasar"],["kombel-jadwal","Jadwal Tema"],["kombel-format","Format 90 Menit"],["kombel-peran","Peran"],["kombel-observasi","Observasi Sejawat"],["kombel-bukti","Bukti & Ruang GTK"]].map(function(j){
+   return '<a href="#'+j[0]+'">'+j[1]+'</a>';}).join("")+'</nav>';
+
+ h+='<div id="kombel-siklus">'+sec("refresh","Prinsip: Siklus Kerja Guru","Lima langkah yang berputar setiap bulan, dari data kelas sampai refleksi.")+'</div>';
+ h+='<ol class="cycle">'+KOMBEL_SIKLUS.map(function(s,i){
+  return '<li><span class="step-no" aria-hidden="true">'+(i+1)+'</span>'+
+   (i<4?'<span class="arrow-next" aria-hidden="true">'+icon("arrow",18)+'</span>':"")+
+   '<h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></li>';
+ }).join("")+'</ol>';
+ var target=[
+  ["target","ic-blue","Satu praktik inovatif","Tiap guru menerapkan minimal satu praktik inovatif selama semester genap dan melaporkannya di forum."],
+  ["eye","ic-amber","Satu kali diamati, satu kali mengamati","Tiap guru diobservasi sejawat minimal satu kali dan menjadi observer bagi rekannya."],
+  ["book","ic-green","Enam produk guru","Satu produk per bulan: RPP, LKPD bertingkat, kesepakatan kelas, media, bank soal, portofolio."],
+  ["award","ic-gold","Bukti tercatat di Ruang GTK","Tiap guru dan tenaga kependidikan mengikuti minimal satu pelatihan mandiri dan mengunggah buktinya."]
+ ];
+ h+='<div class="goalgrid" style="margin-top:16px">'+target.map(function(x){
+  return '<article class="card goal"><span class="ic '+x[1]+'">'+icon(x[0],18)+'</span><h3>'+esc(x[2])+'</h3><p>'+esc(x[3])+'</p></article>';
+ }).join("")+'</div>';
+
+ h+='<div id="kombel-dasar">'+sec("gauge","Dasar Program","Arah kurikulum saat ini dan data sekolah kita sendiri.")+'</div>';
+ h+='<section class="panel" style="margin-bottom:16px"><div class="panel-head"><span class="ic ic-green">'+icon("spark",18)+'</span>'+
+  '<h2>Pembelajaran Mendalam sebagai arah</h2></div>'+
+  '<p class="meta" style="margin-top:12px">Kurikulum saat ini mengarah pada <b>Pembelajaran Mendalam</b>: pembelajaran yang <b>berkesadaran, bermakna, dan menggembirakan</b>, dengan pengalaman belajar <b>memahami – mengaplikasi – merefleksi</b>. Kombel menerjemahkannya menjadi praktik kelas yang konkret — aktivasi kognitif, asesmen diagnostik, pembelajaran berdiferensiasi, kelas inklusif, dan media interaktif — sambil menguatkan dimensi profil lulusan: penalaran kritis, kreativitas, kolaborasi, kemandirian, komunikasi, kewargaan, kesehatan, serta keimanan dan ketakwaan.</p></section>';
+ h+='<div class="kb-scores">'+KOMBEL_SKOR.map(function(x){
+  return '<article class="card scorecard"><span class="kode2">'+x[0]+' · Rapor Pendidikan 2025</span><p class="nm">'+esc(x[1])+'</p>'+
+   '<p class="val">'+x[2]+'</p>'+
+   '<div class="catbar" role="img" aria-label="Skor '+x[2]+', kategori '+x[4]+'"><i class="fill-'+x[4].toLowerCase()+'" style="width:'+x[3]+'%"></i></div>'+
+   '<div class="pills">'+katBadge(x[4])+'</div><p class="note2">'+esc(x[5])+'</p></article>';
+ }).join("")+'</div>';
+ h+='<button type="button" class="go" data-go="rapor">Lihat Rapor Pendidikan dan 13 prioritas RKT '+icon("arrow",16)+'</button>';
+
+ h+='<div id="kombel-jadwal">'+sec("cal","Jadwal Tema Januari–Juni 2027","Satu tema besar per bulan. Tanggal adalah usulan Rabu sesudah jam pelajaran, disepakati pada rapat persiapan 4 Januari 2027 dan menyesuaikan kalender resmi. Ketuk tiap tema untuk membuka materinya.")+'</div>';
+ h+='<div class="rkt-list">'+KOMBEL_TEMA.map(function(t,i){
+  return '<details class="rkt"'+(i===0?" open":"")+'><summary><span class="kb-month" aria-hidden="true"><b>'+t[0]+'</b><span>'+t[1]+'</span></span>'+
+   '<span class="grow"><span style="display:block;font-weight:700;line-height:1.4">'+esc(t[3])+'</span>'+
+   '<span class="meta" style="display:block;margin-top:4px">'+esc(t[2])+' · 90 menit</span></span>'+
+   '<span class="chev">'+icon("chev",18)+'</span></summary>'+
+   '<div class="rkt-body"><div class="pills" style="margin-top:2px"><span class="badge b-blue kb-kaitan">Kaitan RKT: '+esc(t[4])+'</span></div>'+
+   '<h4>Materi yang dibahas</h4><ul class="impl">'+t[5].map(function(m){
+     return '<li><span>'+m+'</span></li>';}).join("")+'</ul>'+
+   '<h4>Kegiatan inti pertemuan</h4><p>'+esc(t[6])+'</p>'+
+   '<h4>Produk guru</h4><p><b>'+esc(t[7])+'</b></p>'+
+   '<h4>Tindak lanjut di kelas</h4><p>'+esc(t[8])+'</p></div></details>';
+ }).join("")+'</div>';
+
+ h+='<div id="kombel-format">'+sec("clock","Format Pertemuan 90 Menit","Pola yang sama tiap bulan agar guru tahu apa yang diharapkan: 15 – 25 – 30 – 20.")+'</div>';
+ h+='<section class="card"><div class="formatbar" role="img" aria-label="Pembagian 90 menit: 15 menit data kelas, 25 menit pemodelan, 30 menit bedah perangkat, 20 menit komitmen">'+
+  '<span class="f1" style="flex:15">15</span><span class="f2" style="flex:25">25</span><span class="f3" style="flex:30">30</span><span class="f4" style="flex:20">20</span></div>'+
+  '<div class="formatgrid">'+KOMBEL_FORMAT.map(function(f){
+   return '<article class="card" style="box-shadow:none"><p class="mins" style="color:'+f[1]+'">'+esc(f[0])+'</p><h3>'+esc(f[2])+'</h3><p>'+esc(f[3])+'</p></article>';
+  }).join("")+'</div>'+
+  '<p class="meta" style="margin-top:14px">Aturan mainnya sederhana: <b>tidak ada pertemuan tanpa produk</b>, dan produk bulan ini menjadi bahan pembuka pertemuan bulan berikutnya.</p></section>';
+
+ h+='<div id="kombel-peran">'+sec("users","Peran dalam Komunitas Belajar","Enam peran agar program berjalan tanpa bergantung pada satu orang.")+'</div>';
+ h+='<div class="rolegrid">'+KOMBEL_PERAN.map(function(r){
+  return '<article class="card goal"><span class="ic '+r[2]+'">'+icon(r[1],18)+'</span><h3>'+esc(r[0])+'</h3><p>'+esc(r[3])+'</p></article>';
+ }).join("")+'</div>';
+
+ h+='<div id="kombel-observasi">'+sec("eye","Observasi Sejawat yang Nonmenilai","Mengamati praktik, bukan menghakimi orangnya. Terpisah dari supervisi dan penilaian kinerja.")+'</div>';
+ var prinsip=[
+  "Fokus observasi disepakati sebelum masuk kelas: satu praktik saja, misalnya pertanyaan pemantik atau kerja berpasangan.",
+  "Observer mencatat bukti: apa yang dilakukan dan dikatakan murid, bukan kesan umum tentang guru.",
+  "Umpan balik dimulai dari pertanyaan reflektif — “bagian mana yang terasa berhasil?” — bukan vonis.",
+  "Hasil observasi milik pasangan guru yang bersangkutan; yang dibagikan ke forum hanya pelajaran baiknya, atas izin guru yang diamati.",
+  "Observasi sejawat tidak dipakai untuk penilaian kinerja. Supervisi akademik Kepala Sekolah berjalan pada jalur tersendiri."
+ ];
+ h+='<section class="panel" style="margin-bottom:16px"><div class="panel-head"><span class="ic ic-amber">'+icon("shield",18)+'</span>'+
+  '<h2>Lima kesepakatan observasi</h2><span class="count">5</span></div>'+
+  '<ul class="arsip-list">'+prinsip.map(function(p){
+   return '<li>'+icon("check",16)+'<span>'+esc(p)+'</span></li>';}).join("")+'</ul></section>';
+ var alur=[
+  ["Pra-observasi","±10 menit","Guru yang diamati menyebut fokus, kelas, dan jamnya; observer menyiapkan lembar catatan bukti."],
+  ["Observasi","1 pertemuan","Observer duduk di belakang, mencatat aktivitas dan respons murid terhadap praktik yang menjadi fokus."],
+  ["Pasca-observasi","±15 menit","Refleksi berdua pada hari yang sama: bukti yang terlihat, yang berhasil, dan satu hal yang akan diubah."]
+ ];
+ h+='<div class="obs-flow">'+alur.map(function(a,i){
+  return '<article class="card after"><p class="when">Langkah '+(i+1)+' · '+esc(a[1])+'</p><h3>'+esc(a[0])+'</h3><p>'+esc(a[2])+'</p></article>';
+ }).join("")+'</div>';
+ h+='<section class="panel" style="margin-top:16px"><div class="panel-head"><span class="ic ic-blue">'+icon("clip",18)+'</span>'+
+  '<h2>Isi lembar observasi sejawat</h2><span class="count">6</span></div>'+
+  '<ul class="arsip-list">'+["Nama guru dan observer, kelas, mata pelajaran, tanggal, dan jam pelajaran",
+   "Fokus praktik yang disepakati","Bukti aktivitas murid selama pembelajaran (catatan apa adanya)",
+   "Bagian yang berhasil menurut bukti","Satu hal yang akan diubah pada pertemuan berikutnya",
+   "Tanda tangan kedua guru"].map(function(x){
+   return '<li>'+icon("check",16)+'<span>'+esc(x)+'</span></li>';}).join("")+'</ul></section>';
+
+ h+='<div id="kombel-bukti">'+sec("folder","Pencatatan Bukti dan Ruang GTK","Agar kerja guru tercatat: menutup skor pelatihan PTK 0 dan menyiapkan arsip akreditasi.")+'</div>';
+ h+='<div class="grid2">'+
+  '<section class="panel"><div class="panel-head"><span class="ic ic-blue">'+icon("folder",18)+'</span>'+
+  '<h2>Arsip tiap pertemuan</h2><span class="count">6</span></div>'+
+  '<ul class="arsip-list">'+["Agenda dan materi pertemuan","Daftar hadir guru","Foto kegiatan",
+   "Produk guru bulan itu","Lembar observasi sejawat","Refleksi singkat fasilitator"].map(function(x){
+   return '<li>'+icon("check",16)+'<span>'+esc(x)+'</span></li>';}).join("")+'</ul></section>'+
+  '<section class="panel"><div class="panel-head"><span class="ic ic-gold">'+icon("award",18)+'</span>'+
+  '<h2>Ruang GTK dan pelatihan mandiri</h2></div>'+
+  '<p class="meta" style="margin-top:12px">Setiap guru dan tenaga kependidikan mengikuti <b>minimal satu modul atau pelatihan mandiri per semester</b> di Rumah Pendidikan/Ruang GTK dan mengunggah buktinya; operator memantau capaian tiap bulan dan mengingatkan yang belum. Keikutsertaan Kombel, produk guru, dan lembar observasi diarsipkan sekolah sebagai bukti pengembangan profesi — komponen kinerja guru pada Instrumen Akreditasi 2024.</p></section>'+
+  '</div>';
+ var indikator=[
+  ["6 pertemuan","Terlaksana Januari–Juni 2027","Sesuai jadwal tema, dengan agenda dan daftar hadir terarsip."],
+  ["6 produk","Satu per guru per bulan","Dari revisi RPP Januari sampai portofolio praktik baik Juni."],
+  ["100% guru","Diobservasi dan mengobservasi","Minimal satu kali dalam semester, dengan lembar observasi terisi."],
+  ["100% PTK","Bukti pelatihan terunggah","Minimal satu pelatihan mandiri per semester tercatat di Ruang GTK."]
+ ];
+ h+='<div class="aftergrid" style="margin-top:16px">'+indikator.map(function(x){
+  return '<article class="card after"><p class="when">'+esc(x[0])+'</p><h3>'+esc(x[1])+'</h3><p>'+esc(x[2])+'</p></article>';
+ }).join("")+'</div>';
+ h+='<section class="card" style="margin-top:16px"><p style="margin:0;font-size:15px;line-height:1.65"><b>Yang disampaikan pada rapat 4 Januari 2027 cukup tiga hal:</b> jadwal Kombel sebulan sekali, tema Januari–Juni di atas, dan kesepakatan bahwa setiap guru mencoba minimal satu praktik inovatif per semester lalu melaporkannya di forum. Tanggal dan jam pertemuan disahkan pada rapat itu.</p>'+
+  '<button type="button" class="go" data-go="rapat">Lihat Rapat Awal Semester '+icon("arrow",16)+'</button></section>';
+ return h;
+}
+
 function viewTautan(){
  var h='<p class="intro">14 layanan dan halaman sekolah yang sudah berjalan, dikelompokkan menurut penggunanya.</p>';
  LINK_GROUPS.forEach(function(g){
@@ -1089,7 +1325,7 @@ function bind(){
 }
 function render(){
  renderNav();
- var views={dashboard:viewDashboard,kebutuhan:viewKebutuhan,rencana:viewRencana,kalender:viewKalender,rapor:viewRapor,rapat:viewRapat,jadwal:viewJadwal,tautan:viewTautan};
+ var views={dashboard:viewDashboard,kebutuhan:viewKebutuhan,rencana:viewRencana,kalender:viewKalender,rapor:viewRapor,rapat:viewRapat,kombel:viewKombel,jadwal:viewJadwal,tautan:viewTautan};
  document.getElementById("app").innerHTML=views[tab]();
  bind();
 }
