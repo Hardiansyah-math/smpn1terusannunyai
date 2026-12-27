@@ -24,31 +24,33 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#f7f9fc;--surface:#fff;--surface-alt:#eef3fa;--text:#1b2a44;--dim:#5d6f8c;--border:#e2eaf4;--accent:#2f6fd0;--accent-strong:#2058ad;--accent-soft:#e7f0fd;--on-accent:#fff;--gold:#a87f26;--gold-soft:#faf1da;--sidebar:#fff;--sidebar-soft:#f2f6fc;--header:rgba(247,249,252,.9);--amber:#96600a;--amber-soft:#fdf3dc;--red:#c0392b;--red-soft:#fdecea;--green:#1c7a3d;--green-soft:#e6f5ea;--radius:18px;--shadow:0 1px 2px rgba(47,111,208,.04),0 12px 30px rgba(47,111,208,.06)}
-@media(prefers-color-scheme:dark){:root{--bg:#121b2c;--surface:#1a2740;--surface-alt:#233354;--text:#f3f6fc;--dim:#aebbd2;--border:#2e4062;--accent:#8db4ff;--accent-strong:#aac6ff;--accent-soft:#24365c;--on-accent:#0d1830;--gold:#e0c06a;--gold-soft:#423619;--sidebar:#16223a;--sidebar-soft:#1b2a47;--header:rgba(18,27,44,.9);--amber:#f2c14e;--amber-soft:#3d2f10;--red:#fda29b;--red-soft:#451b18;--green:#7bd88f;--green-soft:#14351f;--shadow:0 1px 2px rgba(0,0,0,.2),0 14px 32px rgba(0,0,0,.2)}}
+:root{color-scheme:light dark;--bg:#f5eedd;--page-grad:linear-gradient(180deg,#f9f2df 0%,#f5eedd 340px,#efe2c6 100%);--surface:#fffaf0;--surface-alt:#f0e4cb;--text:#17324a;--heading:#0c2a44;--dim:#57624f;--border:#dfcda0;--accent:#0a6b4f;--accent-strong:#064c38;--accent-soft:#dcefe2;--accent-grad:linear-gradient(135deg,#0e7d5c,#064c38);--on-accent:#fff7e0;--gold:#7d5c0d;--gold-bright:#e3c26f;--gold-soft:#f6e7ba;--sidebar:#052e2b;--sidebar-soft:#0a2138;--side-text:#f7efdb;--side-dim:#cbc3a4;--side-hover:rgba(227,194,111,.14);--header:rgba(249,242,223,.92);--amber:#8a5a06;--amber-soft:#faecc4;--red:#a62b25;--red-soft:#f9e3d8;--green:#136a3a;--green-soft:#ddefdc;--fmt1:#0a6b4f;--fmt2:#0e6e6e;--fmt3:#85620f;--fmt4:#6d4a8a;--on-fmt:#fff7e0;--radius:18px;--shadow:0 1px 2px rgba(101,72,18,.05),0 14px 34px rgba(101,72,18,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#06191f;--page-grad:linear-gradient(180deg,#0a262d 0%,#06191f 360px,#05141c 100%);--surface:#0f2c31;--surface-alt:#173a3e;--text:#f2ead2;--heading:#f7ecca;--dim:#c6bfa3;--border:#2a4f4c;--accent:#6fd3ae;--accent-strong:#93e3c3;--accent-soft:#123f36;--accent-grad:linear-gradient(135deg,#7fd8b8,#4bb98f);--on-accent:#04231b;--gold:#e3c26f;--gold-soft:#3d3312;--sidebar:#03161c;--sidebar-soft:#07222e;--side-dim:#bcb598;--header:rgba(6,25,31,.92);--amber:#f0c25e;--amber-soft:#3a2c0d;--red:#f2a08f;--red-soft:#42211a;--green:#7fd69a;--green-soft:#123524;--fmt1:#6fd3ae;--fmt2:#5fc9c0;--fmt3:#e3c26f;--fmt4:#c4a8ec;--on-fmt:#06231d;--shadow:0 1px 2px rgba(0,0,0,.25),0 14px 34px rgba(0,0,0,.28)}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);background-image:var(--page-grad);color:var(--text);-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input{font:inherit}button{cursor:pointer;min-height:36px}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 40%,transparent);outline-offset:2px}
+::selection{background:var(--gold-soft);color:var(--heading)}
+header h1,.hero h2,.launch h2,.sec h2,.panel-head h2,.month h3,.daycard h3,.cycle h3,.formatgrid h3,.goal h3,.after h3,.stat .num,.scorecard .val,.score{color:var(--heading)}
 .layout{display:flex;min-height:100dvh}
 /* Sidebar */
-aside{position:sticky;top:0;z-index:40;display:flex;flex-direction:column;width:74px;height:100dvh;flex-shrink:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:14px 5px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,var(--sidebar),var(--sidebar-soft));border-right:1px solid var(--border);box-shadow:12px 0 36px rgba(47,111,208,.07)}
+aside{position:sticky;top:0;z-index:40;display:flex;flex-direction:column;width:74px;height:100dvh;flex-shrink:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:14px 5px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(165deg,var(--sidebar) 0%,#07332f 46%,var(--sidebar-soft) 100%);border-right:1px solid color-mix(in srgb,var(--gold-bright) 38%,transparent);box-shadow:14px 0 38px rgba(4,40,34,.22);color:var(--side-text)}
 aside::-webkit-scrollbar{display:none}
 .brand{display:flex;align-items:center;gap:12px;justify-content:center}
-.mark{width:42px;height:42px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:14px;border:1px solid var(--border);background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.08em}
-.brand-text{display:none}.brand-text b{display:block;font-size:15px;line-height:1.2}.brand-text span{font-size:12px;color:var(--dim)}
-.rule{height:1px;width:32px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.mark{width:42px;height:42px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:14px;border:1px solid color-mix(in srgb,var(--gold-bright) 60%,transparent);background:linear-gradient(145deg,rgba(227,194,111,.22),rgba(227,194,111,.05));color:var(--gold-bright);font-size:13px;font-weight:800;letter-spacing:.08em}
+.brand-text{display:none}.brand-text b{display:block;font-size:15px;line-height:1.2}.brand-text span{font-size:12px;color:var(--side-dim)}
+.rule{height:1px;width:32px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--gold-bright),transparent)}
 nav{display:grid;gap:4px;margin-top:14px}
-nav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:7px 2px;border:0;border-radius:14px;background:transparent;color:var(--dim);font-size:14px;font-weight:600;text-align:center}
+nav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:7px 2px;border:0;border-radius:14px;background:transparent;color:var(--side-dim);font-size:14px;font-weight:600;text-align:center}
 nav button svg{flex-shrink:0}
 nav button .lbl{display:none}
 nav button .lbl-short{display:block;max-width:100%;font-size:9.5px;font-weight:700;line-height:1.15;white-space:nowrap}
-nav button:hover{background:var(--surface-alt);color:var(--text)}
-nav button.active{background:var(--accent);color:var(--on-accent);box-shadow:0 10px 24px rgba(47,111,208,.28)}
+nav button:hover{background:var(--side-hover);color:var(--side-text)}
+nav button.active{background:linear-gradient(135deg,#0e7d5c,#064c38);color:#fff7e0;box-shadow:0 10px 24px rgba(3,45,34,.5),inset 0 0 0 1px rgba(227,194,111,.6)}
 nav .count{display:none}
-nav .dot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+nav .dot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--gold-bright)}
 .side-foot{display:none}
-.side-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);margin:auto auto 0}
+.side-dot{width:6px;height:6px;border-radius:50%;background:var(--gold-bright);margin:auto auto 0}
 @media(min-width:1024px){
  aside{width:264px;padding:16px 20px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
  .brand{justify-content:flex-start}.brand-text{display:block}.rule{width:100%;margin-top:22px}
@@ -57,19 +59,19 @@ nav .dot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:
  nav button .lbl{display:inline}nav button .lbl-short{display:none}
  nav .dot{display:none}
  nav .count{margin-left:auto;display:inline-flex;min-width:24px;justify-content:center;padding:2px 6px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:800}
- .side-foot{display:block;margin-top:auto;padding:16px;border:1px solid var(--border);border-radius:22px;background:color-mix(in srgb,var(--accent-soft) 60%,transparent)}
- .side-foot p{margin:0}.side-foot .a{font-size:12px;font-weight:600;color:var(--dim)}.side-foot .b{margin-top:4px;font-size:18px;font-weight:800}.side-foot .c{margin-top:8px;font-size:12px;color:var(--dim)}
+ .side-foot{display:block;margin-top:auto;padding:16px;border:1px solid color-mix(in srgb,var(--gold-bright) 35%,transparent);border-radius:22px;background:rgba(247,239,219,.07)}
+ .side-foot p{margin:0}.side-foot .a{font-size:12px;font-weight:600;color:var(--side-dim)}.side-foot .b{margin-top:4px;font-size:18px;font-weight:800;color:var(--gold-bright)}.side-foot .c{margin-top:8px;font-size:12px;color:var(--side-dim)}
  .side-dot{display:none}
 }
 /* Main */
 .maincol{flex:1;min-width:0}
-header{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--border);background:var(--header);backdrop-filter:blur(16px)}
+header{position:sticky;top:0;z-index:30;border-bottom:1px solid color-mix(in srgb,var(--gold) 32%,var(--border));background:var(--header);backdrop-filter:blur(16px)}
 .header-in{max-width:1240px;margin:0 auto;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
 header h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.025em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header .sub{margin:2px 0 0;font-size:12px;font-weight:500;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .head-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .data-note{display:none;font-size:12px;font-weight:600;color:var(--dim);padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
-.logo{width:44px;height:44px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 8px 22px rgba(14,25,48,.16);overflow:hidden;flex-shrink:0}
+.logo{width:44px;height:44px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 8px 22px rgba(101,72,18,.22),0 0 0 1px color-mix(in srgb,var(--gold) 35%,transparent);overflow:hidden;flex-shrink:0}
 .logo img{width:100%;height:100%;border-radius:50%;object-fit:contain;display:block}
 .sub-sem{display:none}@media(min-width:640px){.sub-sem{display:inline}.header-in{padding:12px 24px}header h1{font-size:24px}header .sub{font-size:14px}.data-note{display:block}}
 @media(min-width:1024px){.header-in{padding:12px 32px}}
@@ -79,13 +81,14 @@ main{max-width:1240px;margin:0 auto;padding:24px 16px 64px}
 footer{max-width:1240px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-size:12px}
 @media(min-width:640px){footer{padding:0 24px 40px}}
 /* Cards & sections */
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:inset 0 2px 0 color-mix(in srgb,var(--gold) 52%,var(--accent)),var(--shadow);padding:20px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:1024px){.stats{grid-template-columns:repeat(4,1fr);gap:16px}}
 .stat .ic{width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center}
 .stat .num{margin:16px 0 0;font-size:30px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stat .lab{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--dim);line-height:1.35}
-.ic-amber{background:var(--amber-soft);color:var(--amber)}.ic-red{background:var(--red-soft);color:var(--red)}.ic-blue{background:var(--accent-soft);color:var(--accent)}.ic-green{background:var(--green-soft);color:var(--green)}.ic-gold{background:var(--gold-soft);color:var(--gold)}
+.ic-amber{background:var(--amber-soft);color:var(--amber)}.ic-red{background:var(--red-soft);color:var(--red)}.ic-blue{background:var(--accent-soft);color:var(--accent-strong)}.ic-green{background:var(--green-soft);color:var(--green)}.ic-gold{background:var(--gold-soft);color:var(--gold)}
+.ic-amber,.ic-red,.ic-blue,.ic-green,.ic-gold{box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 24%,transparent)}
 /* Dashboard ringkas */
 .stats .card{padding:16px}
 .stats .stat .ic{width:36px;height:36px;border-radius:12px}
@@ -93,7 +96,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-
 .stats .stat .lab{margin-top:6px}
 .dash-grid{display:grid;gap:16px;margin-top:16px;align-items:start}
 @media(min-width:1024px){.dash-grid{grid-template-columns:1fr 1fr}}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:inset 0 2px 0 color-mix(in srgb,var(--accent) 45%,var(--gold)),var(--shadow);padding:20px;min-width:0}
 .panel-head{display:flex;align-items:center;gap:10px}
 .panel-head .ic{width:36px;height:36px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center}
 .panel-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
@@ -104,57 +107,57 @@ footer{max-width:1240px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-
 .dash-item:first-child{border-top:0}
 .dash-item .t{margin:0;font-weight:700;font-size:15px;line-height:1.45}
 .dash-item .meta{margin-top:4px;font-size:13px}
-.dash-score{flex-shrink:0;padding:5px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.dash-score{flex-shrink:0;padding:5px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 26%,transparent);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
 .panel .go{margin-top:2px}
 @media(max-width:639px){.dash-item:has(>.badge) .grow{flex-basis:100%}}
-.sec{margin:36px 0 16px}.sec h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}.sec h2 svg{color:var(--accent);flex-shrink:0}
+.sec{margin:36px 0 16px}.sec h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}.sec h2 svg{color:var(--accent-strong);flex-shrink:0}
 .sec p{margin:4px 0 0 28px;font-size:14px;color:var(--dim)}
 .grid2{display:grid;gap:16px}@media(min-width:1024px){.grid2{grid-template-columns:1fr 1fr}}
 .grid-stack{display:grid;gap:16px}
-.badge{display:inline-flex;flex-shrink:0;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
-.b-amber{background:var(--amber-soft);color:var(--amber)}.b-red{background:var(--red-soft);color:var(--red)}.b-blue{background:var(--accent-soft);color:var(--accent)}.b-green{background:var(--green-soft);color:var(--green)}.b-gold{background:var(--gold-soft);color:var(--gold)}.b-dim{background:var(--surface-alt);color:var(--dim)}
+.badge{display:inline-flex;flex-shrink:0;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 24%,transparent)}
+.b-amber{background:var(--amber-soft);color:var(--amber)}.b-red{background:var(--red-soft);color:var(--red)}.b-blue{background:var(--accent-soft);color:var(--accent-strong)}.b-green{background:var(--green-soft);color:var(--green)}.b-gold{background:var(--gold-soft);color:var(--gold)}.b-dim{background:var(--surface-alt);color:var(--dim)}
 .row-top{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 @media(min-width:640px){.row-top{flex-direction:row;justify-content:space-between}}
 .row-top .t{font-weight:700;line-height:1.4;margin:0}
 .meta{margin:8px 0 0;font-size:14px;color:var(--dim);line-height:1.55}
 .meta b{color:var(--text)}
-.go{margin-top:8px;display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:6px 0;color:var(--accent);font-weight:800;font-size:14px;min-height:44px;text-align:left}
-.hero{border-radius:24px;border:1px solid var(--border);box-shadow:var(--shadow);padding:20px;background:linear-gradient(120deg,var(--accent-soft) 0%,var(--surface) 55%,var(--gold-soft) 130%)}
+.go{margin-top:8px;display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:6px 0;color:var(--accent-strong);font-weight:800;font-size:14px;min-height:44px;text-align:left}
+.hero{border-radius:24px;border:1px solid color-mix(in srgb,var(--gold) 42%,var(--border));box-shadow:inset 0 3px 0 color-mix(in srgb,var(--gold) 55%,var(--accent)),var(--shadow);padding:20px;background:linear-gradient(120deg,var(--accent-soft) 0%,var(--surface) 52%,var(--gold-soft) 128%)}
 @media(min-width:640px){.hero{padding:24px}}
-.hero .kick{margin:0;display:flex;align-items:flex-start;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);line-height:1.5}
+.hero .kick{margin:0;display:flex;align-items:flex-start;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-strong);line-height:1.5}
 .hero .kick svg{flex-shrink:0;margin-top:2px}
 .hero h2{margin:6px 0 0;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
 @media(min-width:640px){.hero h2{font-size:30px}}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.pill{padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:color-mix(in srgb,var(--surface) 85%,transparent);font-size:12px;font-weight:600;color:var(--dim)}
+.pill{padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 38%,var(--border));background:color-mix(in srgb,var(--surface) 85%,transparent);font-size:12px;font-weight:600;color:var(--dim)}
 .hero .note{margin:16px 0 0;font-size:13px;line-height:1.6;color:var(--dim)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--dim);font-size:13px;font-weight:700;box-shadow:var(--shadow)}
-.chip:hover{border-color:var(--accent);color:var(--accent)}
-.chip.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 8px 20px rgba(47,111,208,.25)}
+.chip:hover{border-color:var(--gold);color:var(--accent-strong)}
+.chip.active{background:var(--accent-grad);border-color:transparent;color:var(--on-accent);box-shadow:0 8px 20px rgba(6,76,56,.30),inset 0 0 0 1px color-mix(in srgb,var(--gold-bright) 55%,transparent)}
 .intro{margin:0 0 18px;font-size:14px;color:var(--dim);line-height:1.6;max-width:720px}
 .score{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
 .bar{height:6px;border-radius:999px;background:var(--surface-alt);overflow:hidden;margin-top:12px}
-.bar i{display:block;height:100%;border-radius:999px;background:var(--accent)}
-.rank{width:34px;height:34px;flex-shrink:0;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.rank{width:34px;height:34px;flex-shrink:0;border-radius:12px;background:linear-gradient(145deg,var(--accent-soft),var(--gold-soft));color:var(--accent-strong);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 32%,transparent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
 .flexrow{display:flex;gap:14px;align-items:flex-start}.grow{flex:1;min-width:0}
 .month{margin:32px 0 14px;display:flex;align-items:baseline;gap:10px}.month:first-of-type{margin-top:8px}
 .month h3{margin:0;font-size:17px;font-weight:800}.month span{font-size:12px;font-weight:700;color:var(--dim)}
 .event{display:flex;gap:14px;align-items:flex-start}
-.datebox{flex-shrink:0;min-width:86px;padding:8px 10px;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800;text-align:center;line-height:1.35}
+.datebox{flex-shrink:0;min-width:86px;padding:8px 10px;border-radius:14px;background:linear-gradient(145deg,var(--accent-soft),var(--gold-soft));color:var(--accent-strong);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 30%,transparent);font-size:12px;font-weight:800;text-align:center;line-height:1.35}
 @media(max-width:480px){.datebox{min-width:74px}}
 .linkcard{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit}
-a.linkcard:hover{border-color:var(--accent)}
-.linkcard .ic{width:42px;height:42px;flex-shrink:0;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+a.linkcard:hover{border-color:color-mix(in srgb,var(--gold) 60%,var(--border))}
+.linkcard .ic{width:42px;height:42px;flex-shrink:0;border-radius:14px;background:linear-gradient(145deg,var(--accent-soft),var(--gold-soft));color:var(--accent-strong);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 30%,transparent);display:flex;align-items:center;justify-content:center}
 .linkcard .ext{margin-left:auto;color:var(--dim);flex-shrink:0;margin-top:4px}
-.url{font-size:12px;color:var(--accent);font-weight:600;word-break:break-all;margin:4px 0 0}
+.url{font-size:12px;color:var(--accent-strong);font-weight:600;word-break:break-all;margin:4px 0 0}
 /* Jadwal */
 .modebar{display:flex;flex-direction:column;gap:12px;margin-top:20px}
 @media(min-width:1024px){.modebar{flex-direction:row;align-items:center;justify-content:space-between}}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:999px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow)}
 .seg button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 4px;min-width:0;border:0;border-radius:999px;background:transparent;color:var(--dim);font-size:12px;font-weight:800;white-space:nowrap}
 @media(min-width:640px){.seg button{padding:8px 16px;font-size:14px}}
-.seg button.active{background:var(--accent);color:var(--on-accent);box-shadow:0 8px 20px rgba(47,111,208,.25)}
+.seg button.active{background:var(--accent-grad);color:var(--on-accent);box-shadow:0 8px 20px rgba(6,76,56,.30),inset 0 0 0 1px color-mix(in srgb,var(--gold-bright) 55%,transparent)}
 .search{position:relative}
 @media(min-width:1024px){.search{width:320px}}
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
@@ -165,25 +168,25 @@ a.linkcard:hover{border-color:var(--accent)}
 .daygrid{display:grid;gap:16px;margin-top:20px;align-items:start}
 @media(min-width:768px){.daygrid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1280px){.daygrid{grid-template-columns:repeat(3,1fr)}}
-.daycard{overflow:hidden;border-radius:22px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow)}
+.daycard{overflow:hidden;border-radius:22px;border:1px solid var(--border);background:var(--surface);box-shadow:inset 0 2px 0 color-mix(in srgb,var(--gold) 52%,var(--accent)),var(--shadow)}
 .daycard.dimmed{opacity:.75}
-.daycard>header{position:static;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--surface-alt) 60%,transparent);backdrop-filter:none}
+.daycard>header{position:static;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border);background:linear-gradient(90deg,color-mix(in srgb,var(--accent-soft) 70%,transparent),color-mix(in srgb,var(--gold-soft) 60%,transparent));backdrop-filter:none}
 .daycard h3{margin:0;font-size:16px;font-weight:800}
-.today-tag{margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-size:11px;font-weight:800;vertical-align:2px}
+.today-tag{margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 26%,transparent);font-size:11px;font-weight:800;vertical-align:2px}
 .daycard .jp{font-size:12px;font-weight:800;color:var(--dim);font-variant-numeric:tabular-nums}
 .daycard ol{list-style:none;margin:0;padding:10px;display:grid;gap:4px}
 .slot{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px}
 .slot:hover{background:color-mix(in srgb,var(--surface-alt) 70%,transparent)}
 .slot.activity{background:var(--gold-soft)}
 .slot .when{width:74px;flex-shrink:0}
-.slot .jam{display:block;font-size:12px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.slot .jam{display:block;font-size:12px;font-weight:800;color:var(--accent-strong);font-variant-numeric:tabular-nums}
 .slot.activity .jam{color:var(--gold)}
 .slot .waktu{display:block;font-size:11px;font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums}
 .slot .what{min-width:0;flex:1}
 .slot .name{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;font-weight:700;line-height:1.35}
 .slot .sub2{display:block;margin-top:2px;font-size:12px;color:var(--dim);line-height:1.4}
 button.linklike{border:0;background:none;padding:6px 0;min-height:40px;text-align:left;font-size:12px;font-weight:600;color:var(--dim);text-decoration:underline dotted;text-underline-offset:3px}
-button.linklike:hover{color:var(--accent)}
+button.linklike:hover{color:var(--accent-strong)}
 .kode{display:inline-flex;flex-shrink:0;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.03em}
 .rest{display:flex;align-items:center;gap:8px;padding:4px 12px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
 .rest i{height:1px;flex:1;background:var(--border)}
@@ -193,7 +196,7 @@ button.linklike:hover{color:var(--accent)}
 @media(min-width:640px){.hourcells{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1280px){.hourcells{grid-template-columns:repeat(5,1fr)}}
 .hourcells button{width:100%;height:100%;text-align:left;padding:12px;border-radius:16px;border:1px solid var(--border);background:color-mix(in srgb,var(--surface-alt) 50%,transparent);color:inherit}
-.hourcells button:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 60%,transparent)}
+.hourcells button:hover{border-color:var(--gold);background:color-mix(in srgb,var(--accent-soft) 60%,transparent)}
 .hourcells .cls{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:16px;font-weight:800}
 .hourcells .mp{display:block;margin-top:4px;font-size:12px;font-weight:700;line-height:1.35}
 .hourcells .gr{display:block;margin-top:2px;font-size:11px;font-weight:500;color:var(--dim);line-height:1.35}
@@ -201,23 +204,23 @@ button.linklike:hover{color:var(--accent)}
 .legend li{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:12px;font-weight:600;color:var(--dim)}
 .big600{text-align:right;flex-shrink:0;display:none}
 @media(min-width:640px){.big600{display:block}}
-.big600 .n{margin:0;font-size:30px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
+.big600 .n{margin:0;font-size:30px;font-weight:800;color:var(--accent-strong);font-variant-numeric:tabular-nums;line-height:1}
 .big600 .d{margin:4px 0 0;font-size:12px;font-weight:600;color:var(--dim)}
 .hero-flex{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
 /* Jadwal: halaman keterangan sebelum peluncuran */
-.launch{max-width:680px;margin:24px auto 0;text-align:center;padding:44px 24px 40px;border-radius:24px;border:1px solid var(--border);box-shadow:var(--shadow);background:linear-gradient(150deg,var(--accent-soft) 0%,var(--surface) 58%,var(--gold-soft) 135%)}
+.launch{max-width:680px;margin:24px auto 0;text-align:center;padding:44px 24px 40px;border-radius:24px;border:1px solid color-mix(in srgb,var(--gold) 42%,var(--border));box-shadow:inset 0 3px 0 color-mix(in srgb,var(--gold) 55%,var(--accent)),var(--shadow);background:linear-gradient(150deg,var(--accent-soft) 0%,var(--surface) 56%,var(--gold-soft) 132%)}
 @media(min-width:640px){.launch{margin-top:40px;padding:56px 40px 48px}}
-.launch .ic{width:64px;height:64px;margin:0 auto;border-radius:20px;background:var(--surface);border:1px solid var(--border);color:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
-.launch .kick{margin:22px 0 0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.launch .ic{width:64px;height:64px;margin:0 auto;border-radius:20px;background:linear-gradient(145deg,var(--surface),var(--gold-soft));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--border));color:var(--accent-strong);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.launch .kick{margin:22px 0 0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-strong)}
 .launch h2{margin:8px 0 0;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
 @media(min-width:640px){.launch h2{font-size:36px}}
-.launch .badge-launch{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 18px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:16px;font-weight:800;box-shadow:0 10px 24px rgba(47,111,208,.28)}
+.launch .badge-launch{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 18px;border-radius:999px;background:var(--accent-grad);color:var(--on-accent);font-size:16px;font-weight:800;box-shadow:0 10px 24px rgba(6,76,56,.32),inset 0 0 0 1px color-mix(in srgb,var(--gold-bright) 55%,transparent)}
 .launch .desc{margin:20px auto 0;max-width:520px;font-size:15px;line-height:1.65;color:var(--dim)}
 
 /* Rapor Pendidikan & Akreditasi */
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--dim);font-size:13px;font-weight:700;text-decoration:none;box-shadow:var(--shadow)}
-.jump a:hover{border-color:var(--accent);color:var(--accent)}
+.jump a:hover{border-color:var(--gold);color:var(--accent-strong)}
 [id^="rp-"]{scroll-margin-top:92px}
 .scoregrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:1024px){.scoregrid{grid-template-columns:repeat(4,1fr);gap:16px}}
@@ -229,15 +232,15 @@ button.linklike:hover{color:var(--accent)}
 .scorecard .note2{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--dim)}
 .catbar{height:8px;border-radius:999px;background:var(--surface-alt);overflow:hidden;margin-top:12px}
 .catbar i{display:block;height:100%;border-radius:999px}
-.fill-baik{background:var(--green)}.fill-sedang{background:#d99a16}.fill-kurang{background:var(--red)}
-@media(prefers-color-scheme:dark){.fill-sedang{background:#f2c14e}}
+.fill-baik{background:linear-gradient(90deg,var(--green),var(--accent))}.fill-sedang{background:linear-gradient(90deg,#b57f10,#d9a92e)}.fill-kurang{background:var(--red)}
+@media(prefers-color-scheme:dark){.fill-sedang{background:linear-gradient(90deg,#d9a92e,#f0c25e)}}
 .alertgrid{display:grid;gap:12px}
 @media(min-width:1024px){.alertgrid{grid-template-columns:repeat(3,1fr);gap:16px}}
 .alertcard{border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;background:linear-gradient(150deg,var(--red-soft) 0%,var(--surface) 62%)}
 .alertcard .val{margin:10px 0 0;font-size:34px;font-weight:800;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
 .alertcard .nm{margin:8px 0 0;font-weight:700;line-height:1.4}
 .rkt-list{display:grid;gap:12px}
-details.rkt{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+details.rkt{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:inset 0 2px 0 color-mix(in srgb,var(--gold) 52%,var(--accent)),var(--shadow);overflow:hidden}
 details.rkt summary{display:flex;align-items:flex-start;gap:12px;padding:16px;cursor:pointer;list-style:none}
 details.rkt summary::-webkit-details-marker{display:none}
 details.rkt summary:hover{background:color-mix(in srgb,var(--surface-alt) 55%,transparent)}
@@ -245,14 +248,14 @@ details.rkt .chev{flex-shrink:0;margin-top:4px;color:var(--dim);transition:trans
 details.rkt[open ] .chev{transform:rotate(180deg)}
 details.rkt .rkt-body{padding:0 16px 18px 62px}
 @media(max-width:560px){details.rkt .rkt-body{padding-left:16px}}
-.rkt-body h4{margin:16px 0 4px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.rkt-body h4{margin:16px 0 4px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-strong)}
 .rkt-body p{margin:0;font-size:14px;line-height:1.6;color:var(--dim)}
 .rkt-body p b{color:var(--text)}
 .impl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
 .impl li{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 10px;font-size:14px;line-height:1.55;color:var(--dim)}
 .impl li span:first-child{flex:1 1 200px}
 .akre-hero{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
-.grade{width:96px;height:96px;flex-shrink:0;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(150deg,var(--gold-soft),var(--surface));border:1px solid var(--border);box-shadow:var(--shadow)}
+.grade{width:96px;height:96px;flex-shrink:0;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(150deg,var(--gold-soft),var(--surface));border:1px solid color-mix(in srgb,var(--gold) 48%,var(--border));box-shadow:inset 0 2px 0 color-mix(in srgb,var(--gold) 60%,transparent),var(--shadow)}
 .grade .g{font-size:44px;font-weight:800;line-height:1;color:var(--gold)}
 .grade .gl{margin-top:4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .std-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:11px 0;border-top:1px solid var(--border)}
@@ -262,11 +265,11 @@ details.rkt .rkt-body{padding:0 16px 18px 62px}
 .std-row.low .sv{color:var(--red)}
 .arsip-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}
 .arsip-list li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;color:var(--dim)}
-.arsip-list svg{flex-shrink:0;margin-top:2px;color:var(--accent)}
+.arsip-list svg{flex-shrink:0;margin-top:2px;color:var(--accent-strong)}
 .aftergrid{display:grid;gap:12px}
 @media(min-width:1024px){.aftergrid{grid-template-columns:repeat(4,1fr);gap:16px}}
 .after{padding:16px}
-.after .when{margin:0;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.after .when{margin:0;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-strong)}
 .after h3{margin:6px 0 0;font-size:15px;font-weight:800;line-height:1.4}
 .after p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--dim)}
 /* Komunitas Belajar */
@@ -274,24 +277,23 @@ details.rkt .rkt-body{padding:0 16px 18px 62px}
 .cycle{display:grid;gap:12px;list-style:none;margin:0;padding:0}
 @media(min-width:1024px){.cycle{grid-template-columns:repeat(5,1fr)}}
 @media(min-width:640px) and (max-width:1023px){.cycle{grid-template-columns:repeat(3,1fr)}}
-.cycle li{position:relative;padding:18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
-.cycle .step-no{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:15px}
-.cycle li:last-child .step-no{background:var(--gold);color:#fff}
+.cycle li{position:relative;padding:18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:inset 0 2px 0 color-mix(in srgb,var(--gold) 52%,var(--accent)),var(--shadow)}
+.cycle .step-no{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--accent-grad);color:var(--on-accent);font-weight:800;font-size:15px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold-bright) 55%,transparent)}
+.cycle li:last-child .step-no{background:linear-gradient(135deg,#a87f1c,#7d5c0d);color:#fff7e0}
 .cycle h3{margin:12px 0 0;font-size:15px;font-weight:800;line-height:1.35}
 .cycle p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--dim)}
 .cycle .arrow-next{position:absolute;top:26px;right:-13px;z-index:1;color:var(--gold);display:none}
 @media(min-width:1024px){.cycle li:not(:last-child) .arrow-next{display:block}}
 .kb-scores{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:1024px){.kb-scores{grid-template-columns:repeat(4,1fr);gap:16px}}
-.kb-month{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;width:58px;min-height:58px;border-radius:16px;background:var(--accent-soft);color:var(--accent);text-align:center;padding:6px 2px}
+.kb-month{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;width:58px;min-height:58px;border-radius:16px;background:linear-gradient(145deg,var(--accent-soft),var(--gold-soft));color:var(--accent-strong);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 32%,transparent);text-align:center;padding:6px 2px}
 .kb-month b{display:block;font-size:19px;line-height:1;font-variant-numeric:tabular-nums}
 .kb-month span{display:block;margin-top:3px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 details.rkt .kb-month{margin-top:0}
 .kb-kaitan{white-space:normal;text-align:left;line-height:1.45}
 .formatbar{display:flex;gap:4px;margin-top:4px}
-.formatbar span{display:flex;align-items:center;justify-content:center;min-width:0;height:48px;border-radius:12px;color:#fff;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
-.formatbar .f1{background:#2f6fd0}.formatbar .f2{background:#1c8a6b}.formatbar .f3{background:#a87f26}.formatbar .f4{background:#7a5aa6}
-@media(prefers-color-scheme:dark){.formatbar span{color:#0d1830}.formatbar .f1{background:#8db4ff}.formatbar .f2{background:#5fd3ae}.formatbar .f3{background:#e0c06a}.formatbar .f4{background:#c4a8ec}}
+.formatbar span{display:flex;align-items:center;justify-content:center;min-width:0;height:48px;border-radius:12px;color:var(--on-fmt);font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.formatbar .f1{background:var(--fmt1)}.formatbar .f2{background:var(--fmt2)}.formatbar .f3{background:var(--fmt3)}.formatbar .f4{background:var(--fmt4)}
 .formatgrid{display:grid;gap:12px;margin-top:14px}
 @media(min-width:1024px){.formatgrid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:640px) and (max-width:1023px){.formatgrid{grid-template-columns:1fr 1fr}}
@@ -499,7 +501,7 @@ var WAKTU={1:"07.15–07.55",2:"07.55–08.35",3:"08.35–09.15",4:"09.15–09.5
 var BARIS=[[0,2,0,"MAT","Ratih Amalia S. Pd"],[0,2,1,"INA","Ruliati S. Pd"],[0,2,2,"PKN","Nur Lailiyah"],[0,2,3,"IPA","Ayu Anisa S. Pd"],[0,2,4,"INF","Berthi Fresthi Setia S. Kom"],[0,2,5,"SBK","Rani Fatma Dewi S.Pd"],[0,2,6,"IPA","Untung Suroso Drs"],[0,2,7,"INA","Baiq Corlina S.Pd"],[0,2,8,"PABP","Nikma Pujiani Safitri S. Pd"],[0,2,9,"IPS","Endah Purnomowati Se"],[0,2,10,"ING","Deni Yantika S. Pd"],[0,2,11,"PABP","Nuraini S. Pd"],[0,2,12,"INA","Amanatur R S. Pd"],[0,2,13,"PAK","Hevvy S.Pd"],[0,2,14,"IPS","Sarah Saryanti S. Pd"],[0,3,0,"MAT","Ratih Amalia S. Pd"],[0,3,1,"INA","Ruliati S. Pd"],[0,3,2,"IPA","Ayu Anisa S. Pd"],[0,3,3,"SBK","Richa Udi S. Pd"],[0,3,4,"IPS","Endah Purnomowati Se"],[0,3,5,"PJS","Wahyu Septiyanto R S. Pd"],[0,3,6,"IPS","Sarah Saryanti S. Pd"],[0,3,7,"LPG","Nikma Pujiani Safitri S. Pd"],[0,3,8,"INA","Baiq Corlina S.Pd"],[0,3,9,"PKN","Nuraini S. Pd"],[0,3,10,"INF","Berthi Fresthi Setia S. Kom"],[0,3,11,"IPA","Untung Suroso Drs"],[0,3,12,"INA","Amanatur R S. Pd"],[0,3,13,"SBK","Deni Yantika S. Pd"],[0,3,14,"MAT","Netika S. Pd"],[0,4,0,"INA","Ruliati S. Pd"],[0,4,1,"ING","Hevvy S.Pd"],[0,4,2,"IPA","Ayu Anisa S. Pd"],[0,4,3,"PJS","Wahyu Septiyanto R S. Pd"],[0,4,4,"IPS","Endah Purnomowati Se"],[0,4,5,"PABP","Nikma Pujiani Safitri S. Pd"],[0,4,6,"INF","Berthi Fresthi Setia S. Kom"],[0,4,7,"ING","Deni Yantika S. Pd"],[0,4,8,"INA","Baiq Corlina S.Pd"],[0,4,9,"PKN","Nuraini S. Pd"],[0,4,10,"INA","Amanatur R S. Pd"],[0,4,11,"IPA","Untung Suroso Drs"],[0,4,12,"IPS","Sarah Saryanti S. Pd"],[0,4,13,"PKN","Nur Lailiyah"],[0,4,14,"MAT","Netika S. Pd"],[0,5,0,"INA","Ruliati S. Pd"],[0,5,1,"PABP","Nuraini S. Pd"],[0,5,2,"ING","Hevvy S.Pd"],[0,5,3,"MAT","Ratih Amalia S. Pd"],[0,5,4,"PJS","Wahyu Septiyanto R S. Pd"],[0,5,5,"PABP","Nikma Pujiani Safitri S. Pd"],[0,5,6,"INA","Baiq Corlina S.Pd"],[0,5,7,"INF","Berthi Fresthi Setia S. Kom"],[0,5,8,"IPA","Ayu Anisa S. Pd"],[0,5,9,"ING","Deni Yantika S. Pd"],[0,5,10,"INA","Amanatur R S. Pd"],[0,5,11,"IPS","Sarah Saryanti S. Pd"],[0,5,12,"MAT","Netika S. Pd"],[0,5,13,"PKN","Nur Lailiyah"],[0,5,14,"IPA","Untung Suroso Drs"],[0,6,0,"INA","Ruliati S. Pd"],[0,6,1,"IPS","Endah Purnomowati Se"],[0,6,2,"ING","Hevvy S.Pd"],[0,6,3,"MAT","Ratih Amalia S. Pd"],[0,6,4,"PKN","Nur Lailiyah"],[0,6,5,"IPA","Untung Suroso Drs"],[0,6,6,"INA","Baiq Corlina S.Pd"],[0,6,7,"IPS","Sarah Saryanti S. Pd"],[0,6,8,"IPA","Ayu Anisa S. Pd"],[0,6,9,"ING","Deni Yantika S. Pd"],[0,6,10,"MAT","Netika S. Pd"],[0,6,11,"INF","Berthi Fresthi Setia S. Kom"],[0,6,12,"PABP","Nuraini S. Pd"],[0,6,13,"ING","Richa Udi S. Pd"],[0,6,14,"INA","Amanatur R S. Pd"],[0,7,0,"IPA","Ayu Anisa S. Pd"],[0,7,1,"IPS","Endah Purnomowati Se"],[0,7,2,"PABP","Nuraini S. Pd"],[0,7,3,"ING","Hevvy S.Pd"],[0,7,4,"SBK","Richa Udi S. Pd"],[0,7,5,"PAK","Rr Eflin S.Pd"],[0,7,6,"ING","Deni Yantika S. Pd"],[0,7,7,"PABP","Nikma Pujiani Safitri S. Pd"],[0,7,8,"PJS","Wahyu Septiyanto R S. Pd"],[0,7,9,"INF","Berthi Fresthi Setia S. Kom"],[0,7,10,"IPA","Untung Suroso Drs"],[0,7,11,"MAT","Netika S. Pd"],[0,7,12,"PJS","Rani Fatma Dewi S.Pd"],[0,7,13,"IPS","Sarah Saryanti S. Pd"],[0,7,14,"INA","Amanatur R S. Pd"],[0,8,0,"PJS","Wahyu Septiyanto R S. Pd"],[0,8,1,"IPA","Ayu Anisa S. Pd"],[0,8,2,"IPS","Endah Purnomowati Se"],[0,8,3,"INA","Ruliati S. Pd"],[0,8,4,"MAT","Ratih Amalia S. Pd"],[0,8,5,"ING","Deni Yantika S. Pd"],[0,8,6,"SBK","Rani Fatma Dewi S.Pd"],[0,8,7,"PAK","Rr Eflin S.Pd"],[0,8,8,"PKN","Nuraini S. Pd"],[0,8,9,"PABP","Nikma Pujiani Safitri S. Pd"],[0,8,10,"IPA","Untung Suroso Drs"],[0,8,11,"MAT","Netika S. Pd"],[0,8,12,"ING","Richa Udi S. Pd"],[0,8,13,"IPS","Sarah Saryanti S. Pd"],[0,8,14,"ING","Hevvy S.Pd"],[0,9,0,"ING","Hevvy S.Pd"],[0,9,1,"INF","Berthi Fresthi Setia S. Kom"],[0,9,2,"SBK","Richa Udi S. Pd"],[0,9,3,"INA","Ruliati S. Pd"],[0,9,4,"MAT","Ratih Amalia S. Pd"],[0,9,5,"IPS","Sarah Saryanti S. Pd"],[0,9,6,"PJS","Wahyu Septiyanto R S. Pd"],[0,9,7,"IPA","Ayu Anisa S. Pd"],[0,9,8,"MAT","Netika S. Pd"],[0,9,9,"PABP","Nikma Pujiani Safitri S. Pd"],[0,9,10,"PABP","Nuraini S. Pd"],[0,9,11,"PKN","Nur Lailiyah"],[0,9,12,"IPA","Untung Suroso Drs"],[0,9,13,"INA","Amanatur R S. Pd"],[0,9,14,"SBK","Deni Yantika S. Pd"],[1,1,0,"IPS","Endah Purnomowati Se"],[1,1,1,"PKN","Nur Lailiyah"],[1,1,2,"SBK","Richa Udi S. Pd"],[1,1,3,"PAK","Rr Eflin S.Pd"],[1,1,4,"INA","Ruliati S. Pd"],[1,1,5,"PJS","Wahyu Septiyanto R S. Pd"],[1,1,6,"PABP","Nikma Pujiani Safitri S. Pd"],[1,1,7,"IPA","Ayu Anisa S. Pd"],[1,1,8,"PKN","Nuraini S. Pd"],[1,1,9,"INA","Baiq Corlina S.Pd"],[1,1,10,"IPS","Sarah Saryanti S. Pd"],[1,1,11,"SBK","Deni Yantika S. Pd"],[1,1,12,"INF","Berthi Fresthi Setia S. Kom"],[1,1,13,"IPA","Untung Suroso Drs"],[1,1,14,"INA","Amanatur R S. Pd"],[1,2,0,"INF","Berthi Fresthi Setia S. Kom"],[1,2,1,"PAK","Rr Eflin S.Pd"],[1,2,2,"PJS","Wahyu Septiyanto R S. Pd"],[1,2,3,"IPA","Ayu Anisa S. Pd"],[1,2,4,"INA","Ruliati S. Pd"],[1,2,5,"IPA","Untung Suroso Drs"],[1,2,6,"SBK","Rani Fatma Dewi S.Pd"],[1,2,7,"PABP","Nikma Pujiani Safitri S. Pd"],[1,2,8,"IPS","Endah Purnomowati Se"],[1,2,9,"INA","Baiq Corlina S.Pd"],[1,2,10,"MAT","Netika S. Pd"],[1,2,11,"ING","Richa Udi S. Pd"],[1,2,12,"PKN","Nur Lailiyah"],[1,2,13,"PABP","Nuraini S. Pd"],[1,2,14,"SBK","Deni Yantika S. Pd"],[1,3,0,"INA","Ruliati S. Pd"],[1,3,1,"IPA","Ayu Anisa S. Pd"],[1,3,2,"PJS","Wahyu Septiyanto R S. Pd"],[1,3,3,"IPS","Endah Purnomowati Se"],[1,3,4,"INF","Berthi Fresthi Setia S. Kom"],[1,3,5,"PKN","Nuraini S. Pd"],[1,3,6,"SBK","Rani Fatma Dewi S.Pd"],[1,3,7,"PABP","Nikma Pujiani Safitri S. Pd"],[1,3,8,"PAK","Rr Eflin S.Pd"],[1,3,9,"INA","Baiq Corlina S.Pd"],[1,3,10,"ING","Deni Yantika S. Pd"],[1,3,11,"PKN","Nur Lailiyah"],[1,3,12,"MAT","Netika S. Pd"],[1,3,13,"ING","Richa Udi S. Pd"],[1,3,14,"IPA","Untung Suroso Drs"],[1,4,0,"INA","Ruliati S. Pd"],[1,4,1,"IPA","Ayu Anisa S. Pd"],[1,4,2,"PAK","Rr Eflin S.Pd"],[1,4,3,"SBK","Richa Udi S. Pd"],[1,4,4,"PKN","Nur Lailiyah"],[1,4,5,"INF","Berthi Fresthi Setia S. Kom"],[1,4,6,"IPS","Sarah Saryanti S. Pd"],[1,4,7,"ING","Deni Yantika S. Pd"],[1,4,8,"SBK","Rani Fatma Dewi S.Pd"],[1,4,9,"PKN","Nuraini S. Pd"],[1,4,10,"PJS","Wahyu Septiyanto R S. Pd"],[1,4,11,"INA","Amanatur R S. Pd"],[1,4,12,"LPG","Nikma Pujiani Safitri S. Pd"],[1,4,13,"MAT","Netika S. Pd"],[1,4,14,"IPA","Untung Suroso Drs"],[1,5,0,"PAK","Rr Eflin S.Pd"],[1,5,1,"IPS","Endah Purnomowati Se"],[1,5,2,"PKN","Nur Lailiyah"],[1,5,3,"INA","Ruliati S. Pd"],[1,5,4,"IPA","Ayu Anisa S. Pd"],[1,5,5,"LPG","Nikma Pujiani Safitri S. Pd"],[1,5,6,"IPA","Untung Suroso Drs"],[1,5,7,"PJS","Wahyu Septiyanto R S. Pd"],[1,5,8,"MAT","Netika S. Pd"],[1,5,9,"SBK","Rani Fatma Dewi S.Pd"],[1,5,10,"SBK","Deni Yantika S. Pd"],[1,5,11,"INA","Amanatur R S. Pd"],[1,5,12,"PABP","Nuraini S. Pd"],[1,5,13,"INF","Berthi Fresthi Setia S. Kom"],[1,5,14,"IPS","Sarah Saryanti S. Pd"],[1,6,0,"PABP","Nuraini S. Pd"],[1,6,1,"INA","Ruliati S. Pd"],[1,6,2,"LPG","Nikma Pujiani Safitri S. Pd"],[1,6,3,"PKN","Nur Lailiyah"],[1,6,4,"IPA","Ayu Anisa S. Pd"],[1,6,5,"INA","Baiq Corlina S.Pd"],[1,6,6,"IPA","Untung Suroso Drs"],[1,6,7,"IPS","Sarah Saryanti S. Pd"],[1,6,8,"INF","Berthi Fresthi Setia S. Kom"],[1,6,9,"IPS","Endah Purnomowati Se"],[1,6,10,"SBK","Deni Yantika S. Pd"],[1,6,11,"PJS","Wahyu Septiyanto R S. Pd"],[1,6,12,"INA","Amanatur R S. Pd"],[1,6,13,"PJS","Rani Fatma Dewi S.Pd"],[1,6,14,"MAT","Netika S. Pd"],[1,7,0,"IPA","Ayu Anisa S. Pd"],[1,7,1,"INA","Ruliati S. Pd"],[1,7,2,"IPS","Endah Purnomowati Se"],[1,7,3,"PJS","Wahyu Septiyanto R S. Pd"],[1,7,4,"SBK","Richa Udi S. Pd"],[1,7,5,"IPS","Sarah Saryanti S. Pd"],[1,7,6,"INA","Baiq Corlina S.Pd"],[1,7,7,"SBK","Rani Fatma Dewi S.Pd"],[1,7,8,"INF","Berthi Fresthi Setia S. Kom"],[1,7,9,"MAT","Netika S. Pd"],[1,7,10,"LPG","Nikma Pujiani Safitri S. Pd"],[1,7,11,"IPA","Untung Suroso Drs"],[1,7,12,"SBK","Deni Yantika S. Pd"],[1,7,13,"INA","Amanatur R S. Pd"],[1,7,14,"PKN","Nur Lailiyah"],[1,8,0,"IPA","Ayu Anisa S. Pd"],[1,8,1,"SBK","Richa Udi S. Pd"],[1,8,2,"INA","Ruliati S. Pd"],[1,8,3,"PABP","Nikma Pujiani Safitri S. Pd"],[1,8,4,"PJS","Wahyu Septiyanto R S. Pd"],[1,8,5,"SBK","Rani Fatma Dewi S.Pd"],[1,8,6,"ING","Deni Yantika S. Pd"],[1,8,7,"INF","Berthi Fresthi Setia S. Kom"],[1,8,8,"INA","Baiq Corlina S.Pd"],[1,8,9,"MAT","Netika S. Pd"],[1,8,10,"INA","Amanatur R S. Pd"],[1,8,11,"PABP","Nuraini S. Pd"],[1,8,12,"IPA","Untung Suroso Drs"],[1,8,13,"IPS","Sarah Saryanti S. Pd"],[1,8,14,"PKN","Nur Lailiyah"],[2,1,0,"PABP","Nuraini S. Pd"],[2,1,1,"MAT","Ratih Amalia S. Pd"],[2,1,2,"INA","Ruliati S. Pd"],[2,1,3,"SBK","Richa Udi S. Pd"],[2,1,4,"IPA","Ayu Anisa S. Pd"],[2,1,5,"IPS","Sarah Saryanti S. Pd"],[2,1,6,"PJS","Wahyu Septiyanto R S. Pd"],[2,1,7,"SBK","Rani Fatma Dewi S.Pd"],[2,1,8,"INA","Baiq Corlina S.Pd"],[2,1,9,"INF","Berthi Fresthi Setia S. Kom"],[2,1,10,"SBK","Deni Yantika S. Pd"],[2,1,11,"PAK","Hevvy S.Pd"],[2,1,12,"PKN","Nur Lailiyah"],[2,1,13,"IPA","Untung Suroso Drs"],[2,1,14,"LPG","Nikma Pujiani Safitri S. Pd"],[2,2,0,"INF","Berthi Fresthi Setia S. Kom"],[2,2,1,"LPG","Nikma Pujiani Safitri S. Pd"],[2,2,2,"INA","Ruliati S. Pd"],[2,2,3,"IPA","Ayu Anisa S. Pd"],[2,2,4,"SBK","Richa Udi S. Pd"],[2,2,5,"IPS","Sarah Saryanti S. Pd"],[2,2,6,"ING","Deni Yantika S. Pd"],[2,2,7,"INA","Baiq Corlina S.Pd"],[2,2,8,"PKN","Nuraini S. Pd"],[2,2,9,"SBK","Rani Fatma Dewi S.Pd"],[2,2,10,"MAT","Netika S. Pd"],[2,2,11,"PJS","Wahyu Septiyanto R S. Pd"],[2,2,12,"INA","Amanatur R S. Pd"],[2,2,13,"IPA","Untung Suroso Drs"],[2,2,14,"ING","Hevvy S.Pd"],[2,3,0,"ING","Hevvy S.Pd"],[2,3,1,"PJS","Wahyu Septiyanto R S. Pd"],[2,3,2,"INA","Ruliati S. Pd"],[2,3,3,"PKN","Nur Lailiyah"],[2,3,4,"PABP","Nikma Pujiani Safitri S. Pd"],[2,3,5,"MAT","Hardiansyah S. Pd"],[2,3,6,"INA","Baiq Corlina S.Pd"],[2,3,7,"PKN","Nuraini S. Pd"],[2,3,8,"IPA","Ayu Anisa S. Pd"],[2,3,9,"ING","Deni Yantika S. Pd"],[2,3,10,"IPS","Sarah Saryanti S. Pd"],[2,3,11,"INA","Amanatur R S. Pd"],[2,3,12,"INF","Berthi Fresthi Setia S. Kom"],[2,3,13,"IPA","Untung Suroso Drs"],[2,3,14,"MAT","Netika S. Pd"],[2,4,0,"ING","Hevvy S.Pd"],[2,4,1,"SBK","Richa Udi S. Pd"],[2,4,2,"PKN","Nur Lailiyah"],[2,4,3,"INA","Ruliati S. Pd"],[2,4,4,"PABP","Nikma Pujiani Safitri S. Pd"],[2,4,5,"IPA","Untung Suroso Drs"],[2,4,6,"INA","Baiq Corlina S.Pd"],[2,4,7,"MAT","Hardiansyah S. Pd"],[2,4,8,"PJS","Wahyu Septiyanto R S. Pd"],[2,4,9,"IPA","Ayu Anisa S. Pd"],[2,4,10,"IPS","Sarah Saryanti S. Pd"],[2,4,11,"MAT","Netika S. Pd"],[2,4,12,"PJS","Rani Fatma Dewi S.Pd"],[2,4,13,"INA","Amanatur R S. Pd"],[2,4,14,"PABP","Nuraini S. Pd"],[2,5,0,"IPA","Ayu Anisa S. Pd"],[2,5,1,"INF","Berthi Fresthi Setia S. Kom"],[2,5,2,"PABP","Nuraini S. Pd"],[2,5,3,"PABP","Nikma Pujiani Safitri S. Pd"],[2,5,4,"MAT","Ratih Amalia S. Pd"],[2,5,5,"INA","Baiq Corlina S.Pd"],[2,5,6,"MAT","Hardiansyah S. Pd"],[2,5,7,"PJS","Wahyu Septiyanto R S. Pd"],[2,5,8,"ING","Deni Yantika S. Pd"],[2,5,9,"MAT","Netika S. Pd"],[2,5,10,"PKN","Nur Lailiyah"],[2,5,11,"ING","Richa Udi S. Pd"],[2,5,12,"IPA","Untung Suroso Drs"],[2,5,13,"INA","Amanatur R S. Pd"],[2,5,14,"IPS","Sarah Saryanti S. Pd"],[2,6,0,"SBK","Richa Udi S. Pd"],[2,6,1,"INA","Ruliati S. Pd"],[2,6,2,"INF","Berthi Fresthi Setia S. Kom"],[2,6,3,"MAT","Ratih Amalia S. Pd"],[2,6,4,"ING","Hevvy S.Pd"],[2,6,5,"PJS","Wahyu Septiyanto R S. Pd"],[2,6,6,"PKN","Nuraini S. Pd"],[2,6,7,"IPA","Ayu Anisa S. Pd"],[2,6,8,"ING","Deni Yantika S. Pd"],[2,6,9,"PABP","Nikma Pujiani Safitri S. Pd"],[2,6,10,"PKN","Nur Lailiyah"],[2,6,11,"IPS","Sarah Saryanti S. Pd"],[2,6,12,"IPA","Untung Suroso Drs"],[2,6,13,"MAT","Netika S. Pd"],[2,6,14,"PJS","Rani Fatma Dewi S.Pd"],[2,7,0,"SBK","Richa Udi S. Pd"],[2,7,1,"IPA","Ayu Anisa S. Pd"],[2,7,2,"PJS","Wahyu Septiyanto R S. Pd"],[2,7,3,"ING","Hevvy S.Pd"],[2,7,4,"INA","Ruliati S. Pd"],[2,7,5,"INF","Berthi Fresthi Setia S. Kom"],[2,7,6,"PKN","Nuraini S. Pd"],[2,7,7,"ING","Deni Yantika S. Pd"],[2,7,8,"LPG","Nikma Pujiani Safitri S. Pd"],[2,7,9,"INA","Baiq Corlina S.Pd"],[2,7,10,"IPA","Untung Suroso Drs"],[2,7,11,"IPS","Sarah Saryanti S. Pd"],[2,7,12,"MAT","Netika S. Pd"],[2,7,13,"PJS","Rani Fatma Dewi S.Pd"],[2,7,14,"PKN","Nur Lailiyah"],[3,1,0,"IPA","Ayu Anisa S. Pd"],[3,1,1,"INA","Ruliati S. Pd"],[3,1,2,"MAT","Ratih Amalia S. Pd"],[3,1,3,"PABP","Nikma Pujiani Safitri S. Pd"],[3,1,4,"PKN","Nur Lailiyah"],[3,1,5,"IPA","Untung Suroso Drs"],[3,1,6,"IPS","Sarah Saryanti S. Pd"],[3,1,7,"INA","Baiq Corlina S.Pd"],[3,1,8,"IPS","Endah Purnomowati Se"],[3,1,9,"PJS","Wahyu Septiyanto R S. Pd"],[3,1,10,"PAK","Hevvy S.Pd"],[3,1,11,"ING","Richa Udi S. Pd"],[3,1,12,"PABP","Nuraini S. Pd"],[3,1,13,"INA","Amanatur R S. Pd"],[3,1,14,"SBK","Deni Yantika S. Pd"],[3,2,0,"PKN","Nur Lailiyah"],[3,2,1,"PABP","Nuraini S. Pd"],[3,2,2,"MAT","Ratih Amalia S. Pd"],[3,2,3,"IPS","Endah Purnomowati Se"],[3,2,4,"INA","Ruliati S. Pd"],[3,2,5,"IPA","Untung Suroso Drs"],[3,2,6,"INA","Baiq Corlina S.Pd"],[3,2,7,"MAT","Hardiansyah S. Pd"],[3,2,8,"ING","Deni Yantika S. Pd"],[3,2,9,"IPA","Ayu Anisa S. Pd"],[3,2,10,"IPS","Sarah Saryanti S. Pd"],[3,2,11,"MAT","Netika S. Pd"],[3,2,12,"ING","Richa Udi S. Pd"],[3,2,13,"INA","Amanatur R S. Pd"],[3,2,14,"ING","Hevvy S.Pd"],[3,3,0,"PKN","Nur Lailiyah"],[3,3,1,"ING","Hevvy S.Pd"],[3,3,2,"IPS","Endah Purnomowati Se"],[3,3,3,"MAT","Ratih Amalia S. Pd"],[3,3,4,"INA","Ruliati S. Pd"],[3,3,5,"ING","Deni Yantika S. Pd"],[3,3,6,"LPG","Nikma Pujiani Safitri S. Pd"],[3,3,7,"MAT","Hardiansyah S. Pd"],[3,3,8,"INA","Baiq Corlina S.Pd"],[3,3,9,"IPA","Ayu Anisa S. Pd"],[3,3,10,"PJS","Wahyu Septiyanto R S. Pd"],[3,3,11,"INA","Amanatur R S. Pd"],[3,3,12,"ING","Richa Udi S. Pd"],[3,3,13,"MAT","Netika S. Pd"],[3,3,14,"PABP","Nuraini S. Pd"],[3,4,0,"PJS","Wahyu Septiyanto R S. Pd"],[3,4,1,"PKN","Nur Lailiyah"],[3,4,2,"ING","Hevvy S.Pd"],[3,4,3,"INA","Ruliati S. Pd"],[3,4,4,"LPG","Nikma Pujiani Safitri S. Pd"],[3,4,5,"ING","Deni Yantika S. Pd"],[3,4,6,"MAT","Hardiansyah S. Pd"],[3,4,7,"IPA","Ayu Anisa S. Pd"],[3,4,8,"INA","Baiq Corlina S.Pd"],[3,4,9,"IPS","Endah Purnomowati Se"],[3,4,10,"PABP","Nuraini S. Pd"],[3,4,11,"IPA","Untung Suroso Drs"],[3,4,12,"MAT","Netika S. Pd"],[3,4,13,"ING","Richa Udi S. Pd"],[3,4,14,"INA","Amanatur R S. Pd"],[3,5,0,"INA","Ruliati S. Pd"],[3,5,1,"PKN","Nur Lailiyah"],[3,5,2,"IPA","Ayu Anisa S. Pd"],[3,5,3,"ING","Hevvy S.Pd"],[3,5,4,"MAT","Ratih Amalia S. Pd"],[3,5,5,"INA","Baiq Corlina S.Pd"],[3,5,6,"IPA","Untung Suroso Drs"],[3,5,7,"PKN","Nuraini S. Pd"],[3,5,8,"MAT","Netika S. Pd"],[3,5,9,"IPS","Endah Purnomowati Se"],[3,5,10,"ING","Deni Yantika S. Pd"],[3,5,11,"PJS","Wahyu Septiyanto R S. Pd"],[3,5,12,"IPS","Sarah Saryanti S. Pd"],[3,5,13,"ING","Richa Udi S. Pd"],[3,5,14,"INA","Amanatur R S. Pd"],[3,6,0,"MAT","Ratih Amalia S. Pd"],[3,6,1,"SBK","Richa Udi S. Pd"],[3,6,2,"IPA","Ayu Anisa S. Pd"],[3,6,3,"ING","Hevvy S.Pd"],[3,6,4,"IPS","Endah Purnomowati Se"],[3,6,5,"MAT","Hardiansyah S. Pd"],[3,6,6,"PJS","Wahyu Septiyanto R S. Pd"],[3,6,7,"PKN","Nuraini S. Pd"],[3,6,8,"MAT","Netika S. Pd"],[3,6,9,"INA","Baiq Corlina S.Pd"],[3,6,10,"ING","Deni Yantika S. Pd"],[3,6,11,"PKN","Nur Lailiyah"],[3,6,12,"IPS","Sarah Saryanti S. Pd"],[3,6,13,"IPA","Untung Suroso Drs"],[3,6,14,"INA","Amanatur R S. Pd"],[3,7,0,"MAT","Ratih Amalia S. Pd"],[3,7,1,"PJS","Wahyu Septiyanto R S. Pd"],[3,7,2,"SBK","Richa Udi S. Pd"],[3,7,3,"PKN","Nur Lailiyah"],[3,7,4,"ING","Hevvy S.Pd"],[3,7,5,"MAT","Hardiansyah S. Pd"],[3,7,6,"PABP","Nikma Pujiani Safitri S. Pd"],[3,7,7,"IPS","Sarah Saryanti S. Pd"],[3,7,8,"IPA","Ayu Anisa S. Pd"],[3,7,9,"INA","Baiq Corlina S.Pd"],[3,7,10,"INA","Amanatur R S. Pd"],[3,7,11,"SBK","Deni Yantika S. Pd"],[3,7,12,"IPA","Untung Suroso Drs"],[3,7,13,"PABP","Nuraini S. Pd"],[3,7,14,"MAT","Netika S. Pd"],[4,3,0,"SBK","Richa Udi S. Pd"],[4,3,1,"MAT","Ratih Amalia S. Pd"],[4,3,2,"IPS","Endah Purnomowati Se"],[4,3,3,"INA","Ruliati S. Pd"],[4,3,4,"IPA","Ayu Anisa S. Pd"],[4,3,5,"PKN","Nuraini S. Pd"],[4,3,6,"PAK","Rr Eflin S.Pd"],[4,3,7,"SBK","Rani Fatma Dewi S.Pd"],[4,3,8,"PABP","Nikma Pujiani Safitri S. Pd"],[4,3,9,"PJS","Wahyu Septiyanto R S. Pd"],[4,3,10,"MAT","Netika S. Pd"],[4,3,11,"INF","Berthi Fresthi Setia S. Kom"],[4,3,12,"SBK","Deni Yantika S. Pd"],[4,3,13,"PKN","Nur Lailiyah"],[4,3,14,"PAK","Hevvy S.Pd"],[4,4,0,"PKN","Nur Lailiyah"],[4,4,1,"MAT","Ratih Amalia S. Pd"],[4,4,2,"INA","Ruliati S. Pd"],[4,4,3,"IPS","Endah Purnomowati Se"],[4,4,4,"PABP","Nikma Pujiani Safitri S. Pd"],[4,4,5,"ING","Deni Yantika S. Pd"],[4,4,6,"MAT","Hardiansyah S. Pd"],[4,4,7,"IPA","Ayu Anisa S. Pd"],[4,4,8,"SBK","Rani Fatma Dewi S.Pd"],[4,4,9,"PJS","Wahyu Septiyanto R S. Pd"],[4,4,10,"MAT","Netika S. Pd"],[4,4,11,"ING","Richa Udi S. Pd"],[4,4,12,"PAK","Hevvy S.Pd"],[4,4,13,"INF","Berthi Fresthi Setia S. Kom"],[4,4,14,"PABP","Nuraini S. Pd"],[4,5,0,"PABP","Nuraini S. Pd"],[4,5,1,"MAT","Ratih Amalia S. Pd"],[4,5,2,"INA","Ruliati S. Pd"],[4,5,3,"IPS","Endah Purnomowati Se"],[4,5,4,"ING","Hevvy S.Pd"],[4,5,5,"PABP","Nikma Pujiani Safitri S. Pd"],[4,5,6,"MAT","Hardiansyah S. Pd"],[4,5,7,"PJS","Wahyu Septiyanto R S. Pd"],[4,5,8,"IPA","Ayu Anisa S. Pd"],[4,5,9,"PAK","Rr Eflin S.Pd"],[4,5,10,"INF","Berthi Fresthi Setia S. Kom"],[4,5,11,"MAT","Netika S. Pd"],[4,5,12,"PKN","Nur Lailiyah"],[4,5,13,"SBK","Deni Yantika S. Pd"],[4,5,14,"PJS","Rani Fatma Dewi S.Pd"],[4,6,0,"PJS","Wahyu Septiyanto R S. Pd"],[4,6,1,"ING","Hevvy S.Pd"],[4,6,2,"MAT","Ratih Amalia S. Pd"],[4,6,3,"IPA","Ayu Anisa S. Pd"],[4,6,4,"INA","Ruliati S. Pd"],[4,6,5,"SBK","Rani Fatma Dewi S.Pd"],[4,6,6,"PABP","Nikma Pujiani Safitri S. Pd"],[4,6,7,"MAT","Hardiansyah S. Pd"],[4,6,8,"IPS","Endah Purnomowati Se"],[4,6,9,"ING","Deni Yantika S. Pd"],[4,6,10,"PKN","Nur Lailiyah"],[4,6,11,"PABP","Nuraini S. Pd"],[4,6,12,"ING","Richa Udi S. Pd"],[4,6,13,"MAT","Netika S. Pd"],[4,6,14,"INF","Berthi Fresthi Setia S. Kom"],[5,3,0,"ING","Hevvy S.Pd"],[5,3,1,"PJS","Wahyu Septiyanto R S. Pd"],[5,3,2,"MAT","Ratih Amalia S. Pd"],[5,3,3,"LPG","Nikma Pujiani Safitri S. Pd"],[5,3,4,"IPS","Endah Purnomowati Se"],[5,3,5,"INA","Baiq Corlina S.Pd"],[5,3,6,"MAT","Hardiansyah S. Pd"],[5,3,7,"IPS","Sarah Saryanti S. Pd"],[5,3,8,"ING","Deni Yantika S. Pd"],[5,3,9,"IPA","Ayu Anisa S. Pd"],[5,3,10,"IPA","Untung Suroso Drs"],[5,3,11,"INA","Amanatur R S. Pd"],[5,3,12,"MAT","Netika S. Pd"],[5,3,13,"PABP","Nuraini S. Pd"],[5,3,14,"INF","Berthi Fresthi Setia S. Kom"],[5,4,0,"LPG","Nikma Pujiani Safitri S. Pd"],[5,4,1,"PABP","Nuraini S. Pd"],[5,4,2,"MAT","Ratih Amalia S. Pd"],[5,4,3,"PJS","Wahyu Septiyanto R S. Pd"],[5,4,4,"ING","Hevvy S.Pd"],[5,4,5,"INA","Baiq Corlina S.Pd"],[5,4,6,"ING","Deni Yantika S. Pd"],[5,4,7,"MAT","Hardiansyah S. Pd"],[5,4,8,"IPS","Endah Purnomowati Se"],[5,4,9,"IPA","Ayu Anisa S. Pd"],[5,4,10,"IPA","Untung Suroso Drs"],[5,4,11,"INA","Amanatur R S. Pd"],[5,4,12,"PJS","Rani Fatma Dewi S.Pd"],[5,4,13,"MAT","Netika S. Pd"],[5,4,14,"IPS","Sarah Saryanti S. Pd"],[5,5,0,"MAT","Ratih Amalia S. Pd"],[5,5,1,"IPS","Endah Purnomowati Se"],[5,5,2,"IPA","Ayu Anisa S. Pd"],[5,5,3,"INF","Berthi Fresthi Setia S. Kom"],[5,5,4,"PAK","Rr Eflin S.Pd"],[5,5,5,"INA","Baiq Corlina S.Pd"],[5,5,6,"IPA","Untung Suroso Drs"],[5,5,7,"ING","Deni Yantika S. Pd"],[5,5,8,"MAT","Netika S. Pd"],[5,5,9,"SBK","Rani Fatma Dewi S.Pd"],[5,5,10,"PABP","Nuraini S. Pd"],[5,5,11,"IPS","Sarah Saryanti S. Pd"],[5,5,12,"INA","Amanatur R S. Pd"],[5,5,13,"LPG","Nikma Pujiani Safitri S. Pd"],[5,5,14,"ING","Hevvy S.Pd"],[5,6,0,"IPS","Endah Purnomowati Se"],[5,6,1,"MAT","Ratih Amalia S. Pd"],[5,6,2,"ING","Hevvy S.Pd"],[5,6,3,"INF","Berthi Fresthi Setia S. Kom"],[5,6,4,"IPA","Ayu Anisa S. Pd"],[5,6,5,"PKN","Nuraini S. Pd"],[5,6,6,"IPS","Sarah Saryanti S. Pd"],[5,6,7,"INA","Baiq Corlina S.Pd"],[5,6,8,"PABP","Nikma Pujiani Safitri S. Pd"],[5,6,9,"MAT","Netika S. Pd"],[5,6,10,"PJS","Wahyu Septiyanto R S. Pd"],[5,6,11,"SBK","Deni Yantika S. Pd"],[5,6,12,"INA","Amanatur R S. Pd"],[5,6,13,"PJS","Rani Fatma Dewi S.Pd"],[5,6,14,"IPA","Untung Suroso Drs"],[5,7,0,"IPS","Endah Purnomowati Se"],[5,7,1,"IPA","Ayu Anisa S. Pd"],[5,7,2,"PABP","Nuraini S. Pd"],[5,7,3,"MAT","Ratih Amalia S. Pd"],[5,7,4,"PJS","Wahyu Septiyanto R S. Pd"],[5,7,5,"MAT","Hardiansyah S. Pd"],[5,7,6,"INF","Berthi Fresthi Setia S. Kom"],[5,7,7,"INA","Baiq Corlina S.Pd"],[5,7,8,"SBK","Rani Fatma Dewi S.Pd"],[5,7,9,"MAT","Netika S. Pd"],[5,7,10,"INA","Amanatur R S. Pd"],[5,7,11,"LPG","Nikma Pujiani Safitri S. Pd"],[5,7,12,"SBK","Deni Yantika S. Pd"],[5,7,13,"IPS","Sarah Saryanti S. Pd"],[5,7,14,"IPA","Untung Suroso Drs"],[5,8,0,"IPS","Endah Purnomowati Se"],[5,8,1,"ING","Hevvy S.Pd"],[5,8,2,"INF","Berthi Fresthi Setia S. Kom"],[5,8,3,"IPA","Ayu Anisa S. Pd"],[5,8,4,"MAT","Ratih Amalia S. Pd"],[5,8,5,"MAT","Hardiansyah S. Pd"],[5,8,6,"PKN","Nuraini S. Pd"],[5,8,7,"INA","Baiq Corlina S.Pd"],[5,8,8,"PJS","Wahyu Septiyanto R S. Pd"],[5,8,9,"LPG","Nikma Pujiani Safitri S. Pd"],[5,8,10,"INA","Amanatur R S. Pd"],[5,8,11,"IPA","Untung Suroso Drs"],[5,8,12,"IPS","Sarah Saryanti S. Pd"],[5,8,13,"SBK","Deni Yantika S. Pd"],[5,8,14,"PJS","Rani Fatma Dewi S.Pd"]];
 var JADWAL=BARIS.map(function(r){return{hari:HARI[r[0]],jam:r[1],kelas:KELAS[r[2]],kode:r[3],mapel:NAMA_MAPEL[r[3]]||r[3],guru:r[4]};});
 var DAFTAR_GURU=Array.from(new Set(JADWAL.map(function(e){return e.guru;}))).sort(function(a,b){return a.localeCompare(b,"id");});
-var WARNA={INA:["#fde8e9","#9d2c3f"],INF:["#e3ecfd","#2b4c9b"],ING:["#ddf2ef","#14665c"],IPA:["#e2f3e5","#22663a"],IPS:["#fdf0d5","#8a5a08"],LPG:["#f3e8fd","#6b3fa0"],MAT:["#e7f0fd","#2058ad"],PABP:["#e8f6f0","#1c6b52"],PAK:["#fdeeda","#9a5410"],PJS:["#ffe9e3","#a03d1e"],PKN:["#e9eafd","#3d439e"],SBK:["#fde7f3","#9c2b6e"]};
+var WARNA={INA:["#f9e2dc","#93303c"],INF:["#e3ecfd","#2b4c9b"],ING:["#ddf2ef","#14665c"],IPA:["#e2f3e5","#22663a"],IPS:["#fdf0d5","#8a5a08"],LPG:["#f3e8fd","#6b3fa0"],MAT:["#f3e3ba","#7a5a10"],PABP:["#e8f6f0","#1c6b52"],PAK:["#fdeeda","#9a5410"],PJS:["#ffe9e3","#a03d1e"],PKN:["#e9eafd","#3d439e"],SBK:["#fde7f3","#9c2b6e"]};
 var KEGIATAN={
  Senin:{jam:"Jam 1",waktu:"07.15–07.55",judul:"Upacara Bendera",ket:"Pelajaran mulai jam 2."},
  Jumat:{jam:"Jam 1–2",waktu:"07.15–08.35",judul:"Senam & Pembiasaan",ket:"Pelajaran mulai jam 3."},
@@ -801,10 +803,10 @@ var KOMBEL_TEMA=[
   "Praktik terbaik didokumentasikan sebagai arsip akreditasi dan bahan Kombel semester ganjil."]
 ];
 var KOMBEL_FORMAT=[
- ["15 menit","#2f6fd0","Melihat data dan hasil kelas","Membuka pertemuan dengan bukti: hasil percobaan bulan lalu, karya murid, atau data asesmen singkat."],
- ["25 menit","#1c8a6b","Pemodelan praktik","Fasilitator atau guru praktik baik memperagakan praktik bulan ini, guru lain berperan sebagai murid."],
- ["30 menit","#a87f26","Bedah RPP, LKPD, atau soal bersama","Kerja berpasangan atau semapel menghasilkan produk bulan ini, bukan hanya catatan."],
- ["20 menit","#7a5aa6","Komitmen dan jadwal observasi","Tiap guru menyebut praktik yang akan dicoba dan menyepakati jadwal observasi sejawatnya."]
+ ["15 menit","var(--fmt1)","Melihat data dan hasil kelas","Membuka pertemuan dengan bukti: hasil percobaan bulan lalu, karya murid, atau data asesmen singkat."],
+ ["25 menit","var(--fmt2)","Pemodelan praktik","Fasilitator atau guru praktik baik memperagakan praktik bulan ini, guru lain berperan sebagai murid."],
+ ["30 menit","var(--fmt3)","Bedah RPP, LKPD, atau soal bersama","Kerja berpasangan atau semapel menghasilkan produk bulan ini, bukan hanya catatan."],
+ ["20 menit","var(--fmt4)","Komitmen dan jadwal observasi","Tiap guru menyebut praktik yang akan dicoba dan menyepakati jadwal observasi sejawatnya."]
 ];
 var KOMBEL_PERAN=[
  ["Kepala Sekolah","grad","ic-gold","Penanggung jawab program: mengesahkan jadwal, membuka pertemuan pertama, dan menghubungkan Kombel dengan supervisi akademik."],
