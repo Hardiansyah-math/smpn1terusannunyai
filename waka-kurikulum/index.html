@@ -191,6 +191,15 @@ button.linklike:hover{color:var(--accent)}
 .big600 .n{margin:0;font-size:30px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
 .big600 .d{margin:4px 0 0;font-size:12px;font-weight:600;color:var(--dim)}
 .hero-flex{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
+/* Jadwal: halaman keterangan sebelum peluncuran */
+.launch{max-width:680px;margin:24px auto 0;text-align:center;padding:44px 24px 40px;border-radius:24px;border:1px solid var(--border);box-shadow:var(--shadow);background:linear-gradient(150deg,var(--accent-soft) 0%,var(--surface) 58%,var(--gold-soft) 135%)}
+@media(min-width:640px){.launch{margin-top:40px;padding:56px 40px 48px}}
+.launch .ic{width:64px;height:64px;margin:0 auto;border-radius:20px;background:var(--surface);border:1px solid var(--border);color:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.launch .kick{margin:22px 0 0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.launch h2{margin:8px 0 0;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+@media(min-width:640px){.launch h2{font-size:36px}}
+.launch .badge-launch{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 18px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:16px;font-weight:800;box-shadow:0 10px 24px rgba(47,111,208,.28)}
+.launch .desc{margin:20px auto 0;max-width:520px;font-size:15px;line-height:1.65;color:var(--dim)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media print{aside,.seg,.search,.filters,.go{display:none!important}main{padding:0}}
 </style>
@@ -495,7 +504,24 @@ function gabung(entries){
  });
  return blok;
 }
+/* Jadwal pelajaran diluncurkan Kamis, 7 Januari 2027 pukul 00.00 WIB.
+   Sebelum waktu itu menu Jadwal hanya menampilkan keterangan peluncuran;
+   mulai waktu itu jadwal lengkap tampil otomatis tanpa unggah ulang. */
+var JADWAL_DILUNCURKAN=new Date("2027-01-07T00:00:00+07:00");
+function jadwalSudahDiluncurkan(sekarang){
+ return (sekarang||new Date()).getTime()>=JADWAL_DILUNCURKAN.getTime();
+}
+function viewJadwalTerkunci(){
+ return '<section class="launch" aria-label="Jadwal pelajaran diluncurkan 7 Januari 2027">'+
+  '<span class="ic">'+icon("cal",30)+'</span>'+
+  '<p class="kick">Semester Genap 2026/2027</p>'+
+  '<h2>Jadwal Pelajaran</h2>'+
+  '<p><span class="badge-launch">'+icon("clock",18)+'Diluncurkan 7 Januari 2027</span></p>'+
+  '<p class="desc">Jadwal pelajaran Semester Genap 2026/2027 akan dapat diakses mulai Kamis, 7 Januari 2027.</p>'+
+  '</section>';
+}
 function viewJadwal(){
+ if(!jadwalSudahDiluncurkan())return viewJadwalTerkunci();
  var q=jQuery.trim();
  var eKelas=JADWAL.filter(function(e){return e.kelas===jKelas;});
  var eGuru=JADWAL.filter(function(e){return e.guru===jGuru;});
