@@ -977,38 +977,39 @@ function viewKalender(){
 }
 
 
-/* ---------- Rapor Pendidikan, RKT & Akreditasi ---------- */
-/* Sumber: RKT Rapor Pendidikan Tahun 2025 (berkas sekolah, NPSN 10801924)
-   serta ceklist arsip bukti akreditasi 27 Desember 2026. */
+/* ---------- Rapor Pendidikan, Rekomendasi Prioritas & Akreditasi ---------- */
+/* Sumber: Rapor Pendidikan Tahun 2026 (laporan diperbarui 25 November 2026,
+   berkas RAPOR-PBD-SMP-NEGERI-1-TERUSAN-NUNYAI-10801924-DATA-2026.xlsx,
+   NPSN 10801924) serta ceklist arsip bukti akreditasi 27 Desember 2026.
+   Hanya indikator, sorotan, dan rekomendasi prioritas yang ditampilkan. */
 var INDIKATOR=[
- ["A.1","Kemampuan literasi","91,11","%",91.11,"Baik","Membaca teks sastra 71,90; mengevaluasi dan merefleksikan isi teks 70,50."],
- ["A.2","Kemampuan numerasi","82,22","%",82.22,"Baik","Domain Aljabar 60,76 — terendah di numerasi; kompetensi mengetahui (L1) 58,39."],
- ["A.3","Karakter","57,78","",57.78,"Baik","Kebinekaan global 53,72 (Sedang); kreativitas 54,84."],
- ["D.1","Kualitas pembelajaran","60,96","",60.96,"Sedang","Metode pembelajaran 58,10, hanya naik 0,10 dari 2024; praktik inovatif 62,21."],
- ["D.4","Iklim keamanan satuan pendidikan","70,61","",70.61,"Baik","Fokus benahi: penguatan pencegahan kekerasan seksual dan perundungan."],
- ["D.8","Iklim kebinekaan","69,26","",69.26,"Baik","Toleransi dan kesetaraan murid 65,15; komitmen kebangsaan 73,97, turun 10,03."],
- ["E.7","Indeks fasilitas satuan pendidikan","66,14","",66.14,"Sedang","Indeks kelayakan ruang 0 (Kurang) — perlu verifikasi data kondisi ruang di Dapodik."],
- ["D.18","Kesiapsiagaan bencana & perubahan iklim","60,41","",60.41,"Sedang","Manajemen penanggulangan bencana 47,69 (Kurang); sarana keselamatan 62,53."]
+ ["A.1","Kemampuan literasi","84,25","%",84.25,"Baik","Turun 6,86 dari 91,11% (2025). Membaca teks sastra 72,72 — akar masalah prioritas literasi."],
+ ["A.2","Kemampuan numerasi","74,02","%",74.02,"Sedang","Turun 8,20 dari 82,22% (2025). Aljabar 61,13; mengetahui (L1) 68,77 naik 10,38; menerapkan (L2) 60,26 turun 6,44."],
+ ["A.3","Karakter","52,54","",52.54,"Sedang","Instrumen penilaian baru, tidak dibandingkan dengan tahun lalu. Kemandirian 50,54 — terendah di karakter."],
+ ["D.1","Kualitas pembelajaran","61,01","",61.01,"Sedang","Metode pembelajaran 60,98; asesmen holistik 54,23; praktik inovatif guru (D.2.3) 62,55."],
+ ["D.4","Iklim keamanan satuan pendidikan","66,47","",66.47,"Sedang","Turun 4,14 dari 70,61 (2025). Fokus benahi: penguatan pencegahan kekerasan seksual dan perundungan."],
+ ["D.8","Iklim kebinekaan","71,28","",71.28,"Baik","Naik 2,02 dari 69,26 (2025). Toleransi agama dan budaya 63,65; inklusivitas (D.10) 59,88 Baik; kesetaraan gender (D.6) 51,8 Kurang."],
+ ["D.18","Kesiapsiagaan bencana & perubahan iklim","60,08","",60.08,"Sedang","Sarana dan prasarana keselamatan bencana 52,34 (Kurang) — akar masalah prioritas iklim keamanan."],
+ ["D.19","Tujuh Kebiasaan Anak Indonesia Hebat","5,26","",52.6,"Sedang","Skala rerata persepsi murid; instrumen baru, tidak dibandingkan dengan tahun lalu. Kesadaran sudah ada, penerapan harian masih perlu dukungan."]
 ];
 var SOROTAN=[
- ["C.3","Pengalaman pelatihan PTK","0","Skor 0 dari Ruang GTK: pelatihan guru dan tenaga kependidikan belum tercatat atau belum diikuti. Benahi: tiap PTK mengikuti minimal satu pelatihan mandiri per semester dan mengunggah buktinya."],
- ["E.2","Pemanfaatan sumber daya untuk peningkatan mutu","25,27","Belanja non-personil untuk mutu pembelajaran 19,28 dan peningkatan mutu guru 5,98. Benahi: susun RKAS dari prioritas RKT dan naikkan porsi belanja mutu."],
- ["E.3.1","Pembelanjaan dana BOS secara daring","0","Belum ada belanja BOS lewat platform daring. Benahi: bendahara dan tim BOS membelanjakan kebutuhan katalog melalui SIPLah dan mencatat tiap transaksi."]
+ ["D.2.2","Refleksi atas praktik mengajar","46,72","Kategori Kurang, turun 27,42 dari tahun lalu — dan menjadi akar masalah yang berulang pada empat prioritas: karakter, numerasi, kualitas pembelajaran, dan literasi. Benahi: refleksi terjadwal di komunitas belajar, observasi sejawat, dan tindak lanjut yang tercatat."],
+ ["E.6","Ketersediaan buku pendidikan","0,51","Kategori Kurang: jumlah buku teks utama dan nonteks dibandingkan jumlah murid masih kurang memadai. Benahi: inventarisasi koleksi, penambahan buku bacaan, dan pemanfaatan perpustakaan untuk literasi sastra."],
+ ["E.3.1","Pembelanjaan dana BOS secara daring","0","Kategori Kurang dan tidak berubah dari tahun lalu: belum ada belanja BOS lewat platform daring. Benahi: bendahara dan tim BOS membelanjakan kebutuhan katalog melalui SIPLah dan mencatat tiap transaksi."]
 ];
 var RKT=[
- ["D.1 Kualitas pembelajaran (60,96 – Sedang)","D.1.3 Metode pembelajaran (58,10 – Sedang; hanya naik 0,10 dari 2024)","Penerapan praktik pembelajaran interaktif dengan aktivasi kognitif (pembelajaran mendalam) di kelas",[["In-house training (IHT) 2 hari tentang metode pembelajaran interaktif dan pembelajaran mendalam bagi seluruh guru",1],["Komunitas belajar guru: berbagi praktik pembelajaran dan observasi sejawat 1× sebulan",0]]],
- ["D.1 Kualitas pembelajaran (60,96 – Sedang)","D.2.3 Penerapan praktik inovatif (62,21 – Sedang)","Inovasi pembelajaran berdasarkan hasil refleksi guru",[["Setiap guru menerapkan minimal satu praktik inovatif per semester (media interaktif, pembelajaran berbasis proyek) dan melaporkannya dalam forum refleksi",0],["Supervisi dan umpan balik kepala sekolah terhadap praktik inovatif guru",0]]],
- ["D.4 Iklim keamanan satuan pendidikan (70,61 – Baik)","Penguatan pencegahan kekerasan seksual dan perundungan: pemahaman dan sikap guru serta sistem pencegahan di sekolah perlu diperkuat","Peningkatan kompetensi guru dan penguatan sistem pencegahan kekerasan seksual dan perundungan",[["Sosialisasi pencegahan dan penanganan kekerasan seksual bagi guru dan peserta didik dengan narasumber (misalnya Dinas PPA, psikolog, atau Puskesmas)",1],["Penguatan TPPK (Tim Pencegahan dan Penanganan Kekerasan), kanal pengaduan yang aman, dan pemetaan titik rawan di lingkungan sekolah",0],["Pemasangan poster dan spanduk pencegahan kekerasan di titik strategis sekolah",1]]],
- ["D.4 Iklim keamanan (70,61 – Baik) dan D.8 Iklim kebinekaan (69,26 – Baik)","D.10.3 Sikap terhadap disabilitas (58,60); D.6.1 Pemahaman dan sikap kesetaraan gender (61,95 – Sedang); D.8.3 Toleransi dan kesetaraan peserta didik (65,15); D.8.2 Komitmen kebangsaan (73,97; turun 10,03)","Penguatan sikap toleran, inklusif, setara, dan berkomitmen kebangsaan melalui pelatihan guru dan pembiasaan",[["Diskusi dan berbagi praktik guru tentang pembelajaran inklusif, toleransi, dan kesetaraan gender dalam komunitas belajar",0],["Pembiasaan di kelas: kerja kelompok yang beragam, pendampingan teman sebaya, serta penguatan kegiatan kebangsaan (upacara, peringatan hari besar nasional)",0]]],
- ["A.3 Karakter (57,78 – Baik)","A.3.5 Kebinekaan global (53,72 – Sedang); A.3.3 Kreativitas (54,84)","Projek penguatan karakter bertema kebinekaan dan kreativitas",[["Projek lintas mata pelajaran satu kali per semester dengan pameran budaya daerah dan karya kreatif peserta didik",1],["Pengintegrasian budaya lokal dan daerah dalam pembelajaran melalui tugas proyek",0]]],
- ["A.2 Kemampuan numerasi (82,22% – Baik)","A.2.2 Kompetensi domain Aljabar (60,76, terendah di numerasi); A.2.5 Kompetensi mengetahui/L1 (58,39; turun 2,26)","Penguatan pembelajaran aljabar dan pemahaman konsep dasar numerasi",[["Penggunaan alat peraga dan media interaktif aljabar serta soal bernalar berbasis konteks",1],["Pembiasaan latihan numerasi singkat, serta remedial dan pengayaan berdasarkan asesmen diagnostik",0]]],
- ["A.1 Kemampuan literasi (91,11% – Baik)","A.1.2 Kompetensi membaca teks sastra (71,90); A.1.5 Kompetensi mengevaluasi dan merefleksikan isi teks (70,50)","Penguatan literasi sastra dan gerakan literasi sekolah",[["Penambahan koleksi buku bacaan sastra dan non-teks di perpustakaan sekolah",1],["Gerakan 15 menit membaca dan klub baca atau bedah buku sebulan sekali",0]]],
- ["C.3 Pengalaman pelatihan PTK (skor 0 – Kurang)","Skor 0 dari sumber data Ruang GTK: pelatihan PTK belum tercatat atau belum diikuti","Peningkatan keikutsertaan PTK dalam pelatihan mandiri di Rumah Pendidikan dan pencatatannya di Ruang GTK",[["Setiap guru dan tenaga kependidikan mengikuti minimal satu modul atau pelatihan mandiri per semester dan mengunggah buktinya; operator memantau capaian",0]]],
- ["E.3 Pemanfaatan TIK untuk pengelolaan anggaran (50 – Sedang)","E.3.1 Proporsi pembelanjaan dana BOS secara daring (0 – Kurang)","Pembelanjaan dana BOS melalui platform daring (SIPLah)",[["Bendahara dan tim BOS membelanjakan barang/jasa yang tersedia di katalog melalui SIPLah dan mencatat setiap transaksinya",0]]],
- ["E.2 Pemanfaatan sumber daya sekolah untuk peningkatan mutu (25,27 – Kurang)","E.2.2 Proporsi pembelanjaan non-personil untuk mutu pembelajaran (19,28 – Kurang); E.2.1 Proporsi pembelanjaan peningkatan mutu guru (5,98)","Penyusunan RKAS yang berpihak pada mutu pembelajaran dan pengembangan guru",[["Menyusun RKAS dari prioritas RKT ini dan menambah porsi belanja untuk pengembangan guru dan mutu pembelajaran",0]]],
- ["D.18 Kesiapsiagaan bencana dan perubahan iklim (60,41 – Sedang)","D.18.2 Manajemen penanggulangan bencana (47,69 – Kurang); D.18.3 Sarana dan prasarana keselamatan bencana (62,53 – Kurang)","Penyusunan prosedur kesiapsiagaan bencana dan penyediaan sarana keselamatan",[["Menyusun SOP dan rencana evakuasi sekolah, serta simulasi evakuasi satu kali per semester",0],["Pengadaan rambu jalur evakuasi, penanda titik kumpul, dan kotak P3K",1]]],
- ["D.19 Tujuh Kebiasaan Anak Indonesia Hebat (7,32 – Sedang)","D.19.3 Berolahraga (6,25 – Kurang)","Pembiasaan berolahraga bagi peserta didik",[["Senam pagi atau kegiatan Jumat sehat dan ekstrakurikuler olahraga rutin",0],["Pengadaan perlengkapan olahraga untuk mendukung kegiatan",1]]],
- ["E.7 Indeks fasilitas satuan pendidikan (66,14 – Sedang)","E.7.6 Indeks kelayakan ruang (0 – Kurang)","Pendataan kondisi ruang di Dapodik dan pengusulan rehabilitasi",[["Verifikasi data kondisi ruang di Dapodik dan pengajuan usulan rehabilitasi ke Dinas Pendidikan",0]]]
+ ["A.3 Karakter (52,54 – Sedang)","A.3.12 Kemandirian (50,54 – Sedang), terendah di antara dimensi karakter pada instrumen baru tahun ini","Pembiasaan kemandirian murid: tanggung jawab belajar, pengelolaan diri, dan jurnal diri mingguan",[["Jurnal Diri Murid mingguan dan target belajar pribadi yang dipantau wali kelas",0],["Pembiasaan kemandirian di kelas dan Sabtu Berkarya: murid merencanakan, melaksanakan, dan merefleksikan tugasnya sendiri",0]]],
+ ["A.3 Karakter (52,54 – Sedang)","D.2.2 Refleksi atas praktik mengajar (46,72 – Kurang)","Refleksi guru atas praktik mengajar yang berdampak pada pembentukan karakter murid",[["Refleksi terjadwal di komunitas belajar dengan bukti karya dan perilaku murid, bukan sekadar kesan",0],["Observasi sejawat dan umpan balik kepala sekolah terhadap pembiasaan karakter di kelas",0]]],
+ ["A.2 Kemampuan numerasi (74,02% – Sedang)","A.2.2 Kompetensi domain Aljabar (61,13); kompetensi menerapkan/L2 (60,26) turun 6,44, meski mengetahui/L1 naik ke 68,77","Penguatan pembelajaran aljabar dan penerapan konsep numerasi dalam konteks nyata",[["Media interaktif dan alat peraga aljabar, soal bernalar berbasis konteks kehidupan murid",1],["Latihan numerasi singkat berkala serta remedial dan pengayaan berdasarkan asesmen diagnostik",0]]],
+ ["A.2 Kemampuan numerasi (74,02% – Sedang)","D.2.2 Refleksi atas praktik mengajar (46,72 – Kurang)","Refleksi dan perbaikan pembelajaran numerasi berdasarkan data hasil belajar murid",[["Analisis butir soal dan kesalahan murid aljabar dibahas di komunitas belajar guru matematika",0],["Setiap guru matematika mencoba satu perbaikan praktik, mengobservasi hasilnya, dan melaporkannya",0]]],
+ ["D.4 Iklim keamanan satuan pendidikan (66,47 – Sedang)","Penguatan pencegahan kekerasan seksual dan perundungan: pemahaman dan sikap guru serta sistem pencegahan di sekolah perlu diperkuat","Peningkatan kompetensi guru dan penguatan sistem pencegahan kekerasan seksual dan perundungan",[["Sosialisasi pencegahan dan penanganan kekerasan bagi guru dan murid dengan narasumber (misalnya Dinas PPA, psikolog, atau Puskesmas)",1],["Penguatan TPPK, kanal pengaduan yang aman, pemetaan titik rawan, dan poster pencegahan di titik strategis",1]]],
+ ["D.4 Iklim keamanan satuan pendidikan (66,47 – Sedang)","D.18.3 Sarana dan prasarana keselamatan bencana (52,34 – Kurang)","Penyediaan sarana keselamatan dan kesiapsiagaan evakuasi di lingkungan sekolah",[["Rambu jalur evakuasi, penanda titik kumpul, dan kotak P3K di titik yang mudah dijangkau",1],["SOP dan simulasi evakuasi satu kali per semester untuk seluruh warga sekolah",0]]],
+ ["D.1 Kualitas pembelajaran (61,01 – Sedang)","D.1.6 Pelaksanaan asesmen holistik untuk perbaikan pembelajaran (54,23 – Sedang)","Asesmen holistik: menilai proses dan hasil belajar untuk memperbaiki pembelajaran berikutnya",[["Pelatihan dan pendampingan guru menyusun asesmen formatif, rubrik, dan umpan balik yang membangun",1],["Hasil asesmen dibahas di komunitas belajar dan menjadi dasar remedial serta pengayaan",0]]],
+ ["D.1 Kualitas pembelajaran (61,01 – Sedang)","D.2.2 Refleksi atas praktik mengajar (46,72 – Kurang); metode pembelajaran 60,98","Refleksi guru dan penerapan praktik pembelajaran interaktif dengan aktivasi kognitif",[["Komunitas belajar: berbagi praktik, observasi sejawat 1× sebulan, dan refleksi tertulis tiap guru",0],["Praktik inovatif (D.2.3, 62,55) diperluas: minimal satu inovasi per guru per semester beserta buktinya",0]]],
+ ["A.1 Kemampuan literasi (84,25% – Baik)","A.1.2 Kompetensi membaca teks sastra (72,72); literasi turun 6,86 dari 91,11%","Penguatan literasi sastra dan gerakan literasi sekolah",[["Penambahan koleksi buku bacaan sastra dan nonteks di perpustakaan (menjawab E.6 yang Kurang)",1],["Gerakan 15 menit membaca, klub baca, dan bedah buku sebulan sekali",0]]],
+ ["A.1 Kemampuan literasi (84,25% – Baik)","D.2.2 Refleksi atas praktik mengajar (46,72 – Kurang)","Refleksi guru lintas mata pelajaran atas pembelajaran literasi di kelasnya",[["Guru semua mapel merefleksikan tugas membaca-menulis di kelasnya dan memperbaikinya bersama di komunitas belajar",0],["Contoh teks sastra dan strategi membacanya dibagikan antar guru dalam forum berbagi praktik",0]]],
+ ["D.8 Iklim kebinekaan (71,28 – Baik)","D.8.1 Toleransi agama dan budaya (63,65 – Baik, turun 5,02); kesetaraan gender (D.6) 51,8 Kurang","Penguatan toleransi agama-budaya, kesetaraan, dan sikap inklusif melalui pembiasaan",[["Diskusi dan berbagi praktik guru tentang toleransi, kesetaraan gender, dan pembelajaran inklusif di komunitas belajar",0],["Kerja kelompok yang beragam, pendampingan teman sebaya, dan peringatan hari besar keagamaan serta kebangsaan",0]]],
+ ["D.8 Iklim kebinekaan (71,28 – Baik)","Penguatan pencegahan kekerasan seksual dan perundungan sebagai bagian dari iklim sekolah yang aman dan menghargai keberagaman","Lingkungan belajar yang aman, nyaman, dan menghargai setiap murid",[["Kebijakan dan pembiasaan antiperundungan ditegakkan konsisten oleh seluruh guru dan tenaga kependidikan",0],["Layanan bimbingan dan konseling serta kanal pengaduan yang aman disosialisasikan ke murid dan orang tua",0]]]
 ];
 var STANDAR=[["Standar Isi",93],["Standar Proses",90],["Standar Pembiayaan",90],["Sarana dan Prasarana",89],["Standar Kelulusan",86],["Standar Pengelolaan",81],["Pendidik dan Tenaga Kependidikan",75]];
 var ARSIP=[
@@ -1020,17 +1021,17 @@ var ARSIP=[
 function katBadge(k){return '<span class="badge '+(k==="Baik"?"b-green":k==="Sedang"?"b-amber":"b-red")+'">'+k+'</span>';}
 function viewRapor(){
  var h='<section class="hero"><div class="hero-flex"><div class="grow" style="min-width:0">'+
-  '<p class="kick">'+icon("chart",14)+' Rapor Pendidikan Tahun 2025 · Perencanaan Berbasis Data</p>'+
-  '<h2>Literasi dan numerasi kuat, kualitas pembelajaran jadi pekerjaan rumah</h2>'+
-  '<div class="pills"><span class="pill">NPSN 10801924</span><span class="pill">13 prioritas RKT</span>'+
+  '<p class="kick">'+icon("chart",14)+' Rapor Pendidikan Tahun 2026 · Laporan diperbarui 25 November 2026</p>'+
+  '<h2>Literasi masih Baik, numerasi dan karakter jadi pekerjaan rumah</h2>'+
+  '<div class="pills"><span class="pill">NPSN 10801924</span><span class="pill">12 prioritas rekomendasi</span>'+
   '<span class="pill">Akreditasi B</span></div></div>'+
-  '<div class="big600"><p class="n">91,11%</p><p class="d">Literasi · kategori Baik</p></div></div>'+
-  '<p class="note">Analisis ini disusun dari Rencana Kerja Tahunan (RKT) berbasis Rapor Pendidikan Tahun 2025. Kekuatan sekolah ada pada literasi (91,11%) dan numerasi (82,22%); yang paling perlu dibenahi adalah kualitas pembelajaran (60,96), pengalaman pelatihan PTK (0), dan pemanfaatan sumber daya untuk mutu (25,27).</p></section>';
+  '<div class="big600"><p class="n">84,25%</p><p class="d">Literasi · Baik, turun 6,86</p></div></div>'+
+  '<p class="note">Rapor Pendidikan 2026 menunjukkan literasi tetap Baik (84,25%) tetapi turun 6,86, numerasi turun 8,20 menjadi 74,02% (Sedang), dan karakter 52,54 (Sedang, instrumen baru sehingga tidak dibandingkan dengan tahun lalu). Kualitas pembelajaran 61,01 dengan refleksi guru 46,72 (Kurang) sebagai akar masalah yang berulang. Kabar baiknya, pemanfaatan sumber daya untuk mutu (E.2) naik besar menjadi 64,51 (Baik); sebaliknya indeks fasilitas (E.7) turun 12,14 menjadi 54 (Sedang), dan data pengalaman pelatihan PTK (C.3) tidak tersedia karena pertanyaan indikatornya tidak terjawab.</p></section>';
  h+='<nav class="jump" aria-label="Bagian halaman Rapor Pendidikan">'+
-  [["rp-indikator","Indikator"],["rp-sorotan","Sorotan"],["rp-rkt","13 Prioritas RKT"],["rp-akreditasi","Akreditasi"],["rp-arsip","Arsip Bukti"]].map(function(j){
+  [["rp-indikator","Indikator"],["rp-sorotan","Sorotan"],["rp-rkt","12 Prioritas"],["rp-akreditasi","Akreditasi"],["rp-arsip","Arsip Bukti"]].map(function(j){
    return '<a href="#'+j[0]+'">'+j[1]+'</a>';}).join("")+'</nav>';
 
- h+='<div id="rp-indikator">'+sec("gauge","Indikator Utama","Delapan indikator prioritas Rapor Pendidikan Tahun 2025. Warna batang mengikuti kategori capaian.")+'</div>';
+ h+='<div id="rp-indikator">'+sec("gauge","Indikator Utama","Delapan indikator utama Rapor Pendidikan Tahun 2026. Warna batang mengikuti kategori capaian.")+'</div>';
  h+='<div class="scoregrid">'+INDIKATOR.map(function(x){
   return '<article class="card scorecard"><span class="kode2">'+x[0]+'</span><p class="nm">'+esc(x[1])+'</p>'+
    '<p class="val">'+x[2]+(x[3]?'<small>'+x[3]+'</small>':"")+'</p>'+
@@ -1038,14 +1039,14 @@ function viewRapor(){
    '<div class="pills">'+katBadge(x[5])+'</div><p class="note2">'+esc(x[6])+'</p></article>';
  }).join("")+'</div>';
 
- h+='<div id="rp-sorotan">'+sec("alert","Sorotan Masalah Terberat","Tiga capaian terendah yang menentukan arah pembenahan tahun ini.")+'</div>';
+ h+='<div id="rp-sorotan">'+sec("alert","Sorotan Masalah Terberat","Tiga capaian terberat yang menentukan arah pembenahan tahun ini.")+'</div>';
  h+='<div class="alertgrid">'+SOROTAN.map(function(x){
   return '<article class="alertcard"><span class="kode2" style="font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--dim)">'+x[0]+'</span>'+
    '<p class="val">'+x[2]+'</p><p class="nm">'+esc(x[1])+'</p><div class="pills">'+katBadge("Kurang")+'</div>'+
    '<p class="meta">'+esc(x[3])+'</p></article>';
  }).join("")+'</div>';
 
- h+='<div id="rp-rkt">'+sec("clip","13 Prioritas Rencana Kerja Tahunan","Ketuk tiap prioritas untuk membuka akar masalah, kegiatan benahi, dan implementasinya.")+'</div>';
+ h+='<div id="rp-rkt">'+sec("clip","12 Prioritas Rekomendasi 2026","Enam indikator prioritas, masing-masing dengan dua akar masalah. Ketuk tiap prioritas untuk membuka akar masalah, kegiatan benahi, dan implementasinya.")+'</div>';
  h+='<div class="rkt-list">'+RKT.map(function(r,i){
   var berbiaya=r[3].some(function(x){return x[1];});
   return '<details class="rkt"'+(i===0?" open":"")+'><summary><span class="rank">'+(i+1)+'</span>'+
@@ -1063,7 +1064,7 @@ function viewRapor(){
  h+='<div id="rp-akreditasi">'+sec("award","Arsip Bukti Akreditasi","Peringkat dan nilai standar dari data publik, beserta ceklist bukti menurut Instrumen Akreditasi 2024.")+'</div>';
  h+='<section class="card"><div class="akre-hero"><div class="grade"><span class="g">B</span><span class="gl">Akreditasi</span></div>'+
   '<div class="grow" style="min-width:220px"><p style="margin:0;font-size:18px;font-weight:800;line-height:1.35">SMP Negeri 1 Terusan Nunyai terakreditasi B</p>'+
-  '<p class="meta">Nilai standar tertinggi pada Standar Isi (93) dan Proses (90). Yang paling perlu diperkuat adalah Pendidik dan Tenaga Kependidikan (75), disusul Pengelolaan (81) dan Kelulusan (86) — sejalan dengan sorotan pelatihan PTK pada Rapor Pendidikan.</p></div></div>'+
+  '<p class="meta">Nilai standar tertinggi pada Standar Isi (93) dan Proses (90). Yang paling perlu diperkuat adalah Pendidik dan Tenaga Kependidikan (75), disusul Pengelolaan (81) dan Kelulusan (86) — sejalan dengan data pengalaman pelatihan PTK (C.3) yang tidak tersedia pada Rapor Pendidikan 2026.</p></div></div>'+
   '<div style="margin-top:14px">'+STANDAR.map(function(x){
    var low=x[1]<=81;
    return '<div class="std-row'+(low?" low":"")+'"><span style="font-weight:600;font-size:14px">'+esc(x[0])+(x[1]===75?' <span class="badge b-red">Terendah</span>':"")+'</span>'+
