@@ -1314,24 +1314,9 @@ function gabung(entries){
  });
  return blok;
 }
-/* Jadwal pelajaran diluncurkan Kamis, 7 Januari 2027 pukul 00.00 WIB.
-   Sebelum waktu itu menu Jadwal hanya menampilkan keterangan peluncuran;
-   mulai waktu itu jadwal lengkap tampil otomatis tanpa unggah ulang. */
-var JADWAL_DILUNCURKAN=new Date("2027-01-07T00:00:00+07:00");
-function jadwalSudahDiluncurkan(sekarang){
- return (sekarang||new Date()).getTime()>=JADWAL_DILUNCURKAN.getTime();
-}
-function viewJadwalTerkunci(){
- return '<section class="launch" aria-label="Jadwal pelajaran diluncurkan 7 Januari 2027">'+
-  '<span class="ic">'+icon("cal",30)+'</span>'+
-  '<p class="kick">Semester Genap 2026/2027</p>'+
-  '<h2>Jadwal Pelajaran</h2>'+
-  '<p><span class="badge-launch">'+icon("clock",18)+'Diluncurkan 7 Januari 2027</span></p>'+
-  '<p class="desc">Jadwal pelajaran Semester Genap 2026/2027 akan dapat diakses mulai Kamis, 7 Januari 2027.</p>'+
-  '</section>';
-}
+/* Jadwal pelajaran dibuka 30 Desember 2026 atas keputusan Waka Kurikulum,
+   lebih awal dari rencana peluncuran 7 Januari 2027. */
 function viewJadwal(){
- if(!jadwalSudahDiluncurkan())return viewJadwalTerkunci();
  var q=jQuery.trim();
  var eKelas=JADWAL.filter(function(e){return e.kelas===jKelas;});
  var eGuru=JADWAL.filter(function(e){return e.guru===jGuru;});
